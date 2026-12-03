@@ -1273,29 +1273,29 @@
 
     <!-- STATS — Section type: Stats. CHANGES.md "Stats".
          On a dark band that runs straight on from the dark hero, so the two
-         read as one block (RULES.md §19). Block stats: no accent line, which
-         is for plain stats only; label and source each in a <div> slot;
-         equal heights (LAYOUT-PATTERNS.md "Stat Card Grid"). 1600px lock on
-         an inner wrapper, so the dark background stays full-bleed. -->
+         read as one block (RULES.md §19). Plain stats at the default size,
+         not cards: data-theme="dark" on each (theme does not cascade,
+         RULES.md §14); label and source each in a <div> slot. 1600px lock
+         on an inner wrapper, so the dark background stays full-bleed. -->
     <section class="umd-layout-background-full-dark umd-layout-space-vertical-landing">
       <div class="umd-layout-space-horizontal-larger">
         <div class="umd-layout-grid-gap-four">
-          <umd-element-stat data-display="block" class="umd-layout-grid-child-fill-height">
+          <umd-element-stat data-theme="dark">
             <span slot="stat">5,017</span>
             <div slot="text"><p>Undergraduate students</p></div>
             <div slot="sub-text"><p>Fall 2026</p></div>
           </umd-element-stat>
-          <umd-element-stat data-display="block" class="umd-layout-grid-child-fill-height">
+          <umd-element-stat data-theme="dark">
             <span slot="stat">1,710</span>
             <div slot="text"><p>Graduate students</p></div>
             <div slot="sub-text"><p>Fall 2026</p></div>
           </umd-element-stat>
-          <umd-element-stat data-display="block" class="umd-layout-grid-child-fill-height">
+          <umd-element-stat data-theme="dark">
             <span slot="stat">630</span>
             <div slot="text"><p>Faculty members</p></div>
             <div slot="sub-text"><p>212 tenured and tenure-track, 418 professional track</p></div>
           </umd-element-stat>
-          <umd-element-stat data-display="block" class="umd-layout-grid-child-fill-height">
+          <umd-element-stat data-theme="dark">
             <span slot="stat">#10</span>
             <div slot="text"><p>Public graduate engineering program</p></div>
             <div slot="sub-text"><p>U.S. News &amp; World Report, eighth year in the top 10</p></div>
