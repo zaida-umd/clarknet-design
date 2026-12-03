@@ -41,11 +41,14 @@ Rule numbers refer to `page-builder/RULES.md`.
 | All sections | Width lock follows the component (1600px for most) | House practice | every page |
 | All sections | `umd-layout-grid-gap-*`, not `umd-grid-gap-*` | Defect (deprecated) | most pages |
 | Hero | Drop `data-feature` | Defect | home |
-| Stats | Drop `data-four-across`; fill row height | Defect | home |
+| Hero + stats | Stats on a dark band that runs on from the dark hero | House practice | home |
+| Stats | Block stats: no accent line, label in a `<div>`, no dark theme, fill row height; drop `data-four-across` | Defect / House practice | home |
 | Section intro + cards | One section, not two | House practice | home |
 | Pathway | No width lock around it | Defect | home |
 | News | Four articles in four columns, not three | House practice | home |
 | Rich text | Heading above the rich-text block; drop `site-rt-h`/`site-md` CSS | House practice | home |
+| Cards | "Quick answers" as overlay cards, not a second grid of standard cards | House practice (proposed) | home |
+| Last section | No bottom margin on a dark section that sits on the footer | Defect | every page |
 
 ---
 
@@ -221,23 +224,69 @@ first: the reference leaves it off.
 
 ## Stats
 
-### Drop `data-four-across`; fill the row height
-**Label:** Defect · **Rule:** §9, COMMON-MISTAKES 2.1
+### On a dark band, joined to the hero
+**Label:** House practice · **Rule:** §19, §23
 
-`data-four-across` is not a design system attribute. The four-column grid
-already puts four across. Block stats also need
-`umd-layout-grid-child-fill-height`, so stats with longer sub-text don't leave
-their neighbours shorter.
+The stats follow a dark overlay hero. On a black band they read as part of the
+hero instead of a separate gray strip below it. Two pieces make the join:
 
-Reference:
+1. The hero's wrapper has **no** vertical spacing class. Its bottom margin is
+   what would cut a white strip between hero and band.
+2. The stats section carries `umd-layout-background-full-dark`, and its width
+   lock goes on an **inner** `<div>`, so the black runs edge to edge.
+
 ```html
-<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
-  <div class="umd-layout-grid-gap-four">
-    <umd-element-stat data-display="block" data-decoration-line="" class="umd-layout-grid-child-fill-height">…</umd-element-stat>
-    …
+<div>
+  <umd-element-hero data-display="overlay" data-theme="dark">…</umd-element-hero>
+</div>
+<section class="umd-layout-background-full-dark umd-layout-space-vertical-landing">
+  <div class="umd-layout-space-horizontal-larger">
+    <div class="umd-layout-grid-gap-four">…stats…</div>
   </div>
 </section>
 ```
+
+### Block stats: how UMD Web Services builds them
+**Label:** Defect (attribute, theme) · House practice (accent line) ·
+**Rule:** LAYOUT-PATTERNS "Stat Card Grid", §9
+
+- **No accent line.** `data-decoration-line` is for plain stats. The block card
+  has its own red top border.
+- **Label and source in a `<div>`:** `<div slot="text"><p>…</p></div>`, the
+  same for `sub-text`.
+- **No `data-theme="dark"` on a block stat**, even on a dark band. It turns the
+  number gold and the label white but leaves the card light gray, so the label
+  disappears. The light card on the black band is the intended look.
+- **Equal heights:** `umd-layout-grid-child-fill-height` on each stat.
+- **`data-four-across` removed.** It is not a design system attribute; the
+  four-column grid already puts four across.
+
+Live:
+```html
+<umd-element-stat data-display="block" data-decoration-line="" data-four-across="">
+  <span slot="stat">5,017</span>
+  <p slot="text">Undergraduate students</p>
+  <p slot="sub-text">Fall 2026</p>
+</umd-element-stat>
+```
+
+Reference:
+```html
+<umd-element-stat data-display="block" class="umd-layout-grid-child-fill-height">
+  <span slot="stat">5,017</span>
+  <div slot="text"><p>Undergraduate students</p></div>
+  <div slot="sub-text"><p>Fall 2026</p></div>
+</umd-element-stat>
+```
+
+### Known design system bug: hero text 30px left on wide screens
+**Label:** Defect (design system) · **Tracked:** `hero-overlay-text-offset`
+
+On screens wider than about 1660px, the overlay hero's text starts 30px left
+of the stats, cards and every other locked section. The hero narrows its text
+container by 60px to leave room for its pause button, then centres its 1600px
+lock inside that narrower box. Below that width nothing moves. There is no
+page-level fix short of a shadow-DOM override; it needs an upstream fix.
 
 ---
 
@@ -314,6 +363,43 @@ Reference:
 ```
 
 List items hold their text directly, not in a `<div>`.
+
+---
+
+## Cards
+
+### "Quick answers" as overlay cards (proposed)
+**Label:** House practice · **Rule:** `/evaluate-design` card variety
+
+The home page runs two grids of bordered standard cards in a row. The second
+set has no images, which is what the overlay card's colour variant is for: no
+`type="image"`, no image. The reference uses the light colour variant. The dark
+variant (`data-theme="dark"`) also works, but puts three black tiles directly
+above the black banner promo.
+
+```html
+<umd-element-card-overlay>
+  <p slot="eyebrow">Find a form</p>
+  <p slot="headline"><a href="/forms">Forms Library</a></p>
+  <div slot="text"><p>Every Clark School and campus form, grouped by task.</p></div>
+</umd-element-card-overlay>
+```
+
+---
+
+## Last section before the footer
+
+### No bottom margin on a dark section that sits on the footer
+**Label:** Defect · **Rule:** §19, COMMON-MISTAKES 2.6
+
+The footer is black. A black section above it (the brand chevron promo, a dark
+band) that keeps `umd-layout-space-vertical-landing` leaves a white strip
+between the two. Drop the class from the last section when it is dark. The
+section before it provides the gap above.
+
+Live: `<div class="umd-layout-space-vertical-landing"><umd-element-brand-chevron-promo …>`
+
+Reference: `<div><umd-element-brand-chevron-promo …>`
 
 ---
 

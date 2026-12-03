@@ -1247,9 +1247,10 @@
 
     <!-- HERO — Section type: Hero. CHANGES.md "Hero".
          data-feature is not a design system attribute and was removed.
-         Light content follows, so the wrapper keeps its vertical spacing
-         (RULES.md §23). -->
-    <div class="umd-layout-space-vertical-landing">
+         A dark stats band follows, so the wrapper has no vertical spacing:
+         its bottom margin would cut a white strip between the two
+         (RULES.md §19, §23). -->
+    <div>
       <umd-element-hero data-display="overlay" data-theme="dark">
         <img slot="image" src="../images/home/graphic-home-hero.png" alt="" />
         <p slot="eyebrow">A. James Clark School of Engineering</p>
@@ -1266,32 +1267,35 @@
     </div>
 
     <!-- STATS — Section type: Stats. CHANGES.md "Stats".
-         1600px lock, so the row lines up with the hero and footer (RULES.md §12).
-         data-four-across is not a design system attribute; the four-column
-         grid already gives four across. Block stats fill the row height
-         (RULES.md §9). -->
-    <section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
-      <div class="umd-layout-grid-gap-four">
-        <umd-element-stat data-display="block" data-decoration-line="" class="umd-layout-grid-child-fill-height">
-          <span slot="stat">5,017</span>
-          <p slot="text">Undergraduate students</p>
-          <p slot="sub-text">Fall 2026</p>
-        </umd-element-stat>
-        <umd-element-stat data-display="block" data-decoration-line="" class="umd-layout-grid-child-fill-height">
-          <span slot="stat">1,710</span>
-          <p slot="text">Graduate students</p>
-          <p slot="sub-text">Fall 2026</p>
-        </umd-element-stat>
-        <umd-element-stat data-display="block" data-decoration-line="" class="umd-layout-grid-child-fill-height">
-          <span slot="stat">630</span>
-          <p slot="text">Faculty members</p>
-          <p slot="sub-text">212 tenured and tenure-track, 418 professional track</p>
-        </umd-element-stat>
-        <umd-element-stat data-display="block" data-decoration-line="" class="umd-layout-grid-child-fill-height">
-          <span slot="stat">#10</span>
-          <p slot="text">Public graduate engineering program</p>
-          <p slot="sub-text">U.S. News &amp; World Report, eighth year in the top 10</p>
-        </umd-element-stat>
+         On a dark band that runs straight on from the dark hero, so the two
+         read as one block (RULES.md §19). Block stats: no accent line, which
+         is for plain stats only; label and source each in a <div> slot;
+         equal heights (LAYOUT-PATTERNS.md "Stat Card Grid"). 1600px lock on
+         an inner wrapper, so the dark background stays full-bleed. -->
+    <section class="umd-layout-background-full-dark umd-layout-space-vertical-landing">
+      <div class="umd-layout-space-horizontal-larger">
+        <div class="umd-layout-grid-gap-four">
+          <umd-element-stat data-display="block" class="umd-layout-grid-child-fill-height">
+            <span slot="stat">5,017</span>
+            <div slot="text"><p>Undergraduate students</p></div>
+            <div slot="sub-text"><p>Fall 2026</p></div>
+          </umd-element-stat>
+          <umd-element-stat data-display="block" class="umd-layout-grid-child-fill-height">
+            <span slot="stat">1,710</span>
+            <div slot="text"><p>Graduate students</p></div>
+            <div slot="sub-text"><p>Fall 2026</p></div>
+          </umd-element-stat>
+          <umd-element-stat data-display="block" class="umd-layout-grid-child-fill-height">
+            <span slot="stat">630</span>
+            <div slot="text"><p>Faculty members</p></div>
+            <div slot="sub-text"><p>212 tenured and tenure-track, 418 professional track</p></div>
+          </umd-element-stat>
+          <umd-element-stat data-display="block" class="umd-layout-grid-child-fill-height">
+            <span slot="stat">#10</span>
+            <div slot="text"><p>Public graduate engineering program</p></div>
+            <div slot="sub-text"><p>U.S. News &amp; World Report, eighth year in the top 10</p></div>
+          </umd-element-stat>
+        </div>
       </div>
     </section>
 
@@ -1345,26 +1349,28 @@
       </div>
     </section>
 
-    <!-- HEADED CARD GRID — Section type: Cards with a heading.
-         CHANGES.md "Cards". 1600px lock; current gap class. -->
+    <!-- QUICK ANSWERS — Section type: Cards with a heading. CHANGES.md
+         "Cards". Overlay cards, colour variant (no image, no type="image"),
+         so the page doesn't run two grids of the same standard card in a
+         row (/evaluate-design, card variety). 1600px lock. -->
     <section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
-      <h2 class="umd-sans-largest umd-layout-space-vertical-headline-large">Quick answers</h2>
+      <h2 class="umd-sans-largest text-black umd-layout-space-vertical-headline-large">Quick answers</h2>
       <div class="umd-layout-grid-gap-three">
-        <umd-element-card data-visual-bordered="true">
+        <umd-element-card-overlay>
           <p slot="eyebrow">Find a form</p>
           <p slot="headline"><a href="https://clarknet.cool.umd.edu/forms">Forms Library</a></p>
           <div slot="text"><p>Every Clark School and campus form, grouped by task.</p></div>
-        </umd-element-card>
-        <umd-element-card data-visual-bordered="true">
+        </umd-element-card-overlay>
+        <umd-element-card-overlay>
           <p slot="eyebrow">Look up a rule</p>
           <p slot="headline"><a href="https://clarknet.cool.umd.edu/policies">Policies A–Z</a></p>
           <div slot="text"><p>The policies people look up most, each with a one-line summary.</p></div>
-        </umd-element-card>
-        <umd-element-card data-visual-bordered="true">
+        </umd-element-card-overlay>
+        <umd-element-card-overlay>
           <p slot="eyebrow">Get it done</p>
           <p slot="headline"><a href="https://clarknet.cool.umd.edu/how-do-i">How do I…?</a></p>
           <div slot="text"><p>Short answers to everyday questions, from parking for a visitor to buying a computer.</p></div>
-        </umd-element-card>
+        </umd-element-card-overlay>
       </div>
     </section>
 
@@ -1455,9 +1461,12 @@
       </div>
     </section>
 
-    <!-- CHEVRON PROMO — Section type: Brand promo. Unchanged: full-bleed,
-         no width lock, dark CTA (registry notes). -->
-    <div class="umd-layout-space-vertical-landing">
+    <!-- CHEVRON PROMO — Section type: Brand promo. CHANGES.md "Last section
+         before the footer". Full-bleed, no width lock, dark CTA (registry
+         notes). It is black and so is the footer, so it carries no bottom
+         margin: that margin is the white strip between them (RULES.md §19).
+         The section before it provides the gap above. -->
+    <div>
       <umd-element-brand-chevron-promo data-animation="false">
         <p slot="eyebrow">Need help with technology?</p>
         <h2 slot="headline">The EIT Service Desk is here for you</h2>
