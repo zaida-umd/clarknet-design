@@ -1,0 +1,165 @@
+  <!-- Corrected from the live ClarkNet header. What changed, and why, is in
+       CHANGES.md under "Header". The header carries `sticky` itself; it is not
+       wrapped in umd-element-navigation-sticky (RULES.md §4). -->
+  <umd-element-navigation-utility role="navigation" aria-label="Utility navigation"></umd-element-navigation-utility>
+
+  <umd-element-navigation-header
+    sticky
+    class="umd-layout-space-horizontal-full">
+    <!-- ClarkNet sets its name as text, not an image. The slot takes text,
+         which is a better match than inventing a logo (CLAUDE.md, Logos). -->
+    <a slot="logo" href="{{ROOT}}pages/index.html">ClarkNet</a>
+
+    <div slot="utility-navigation">
+      <a href="https://clarknet.cool.umd.edu/safety-support">Emergency info</a>
+      <a href="https://clarknet.cool.umd.edu/how-do-i">How do I…?</a>
+      <a href="https://eng.umd.edu/" target="_blank" rel="noopener">Clark School of Engineering<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap"> (opens in a new tab)</span></a>
+      <a href="https://eit.umd.edu/" target="_blank" rel="noopener">EIT Help<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap"> (opens in a new tab)</span></a>
+      <a href="https://umd.edu" target="_blank" rel="noopener">University of Maryland<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap"> (opens in a new tab)</span></a>
+    </div>
+
+    <nav slot="main-navigation">
+      <umd-element-nav-item>
+        <a slot="primary-link" href="{{ROOT}}pages/people-hr/staff-hiring.html">People &amp; HR</a>
+        <div slot="dropdown-links">
+          <a href="{{ROOT}}pages/people-hr/getting-started.html">Getting Started</a>
+          <a href="https://clarknet.cool.umd.edu/faculty-affairs">Faculty Affairs</a>
+          <a href="{{ROOT}}pages/people-hr/staff-hiring.html">Staff &amp; Hiring</a>
+          <a href="https://clarknet.cool.umd.edu/payroll-benefits">Payroll &amp; Benefits</a>
+          <a href="https://clarknet.cool.umd.edu/professional-development">Professional Development</a>
+          <a href="https://clarknet.cool.umd.edu/student-support">Supporting Students</a>
+          <a href="https://clarknet.cool.umd.edu/academic-integrity">Academic Integrity</a>
+        </div>
+      </umd-element-nav-item>
+      <umd-element-nav-item>
+        <a slot="primary-link" href="https://clarknet.cool.umd.edu/research-administration">Research</a>
+        <div slot="dropdown-links">
+          <a href="https://clarknet.cool.umd.edu/research-administration">Research Administration</a>
+          <a href="https://clarknet.cool.umd.edu/research-development">Research Development</a>
+          <a href="https://clarknet.cool.umd.edu/research-funding">Funding &amp; Deadlines</a>
+        </div>
+      </umd-element-nav-item>
+      <umd-element-nav-item>
+        <a slot="primary-link" href="https://clarknet.cool.umd.edu/rooms">Spaces</a>
+        <div slot="dropdown-links">
+          <a href="https://clarknet.cool.umd.edu/rooms">Meeting Rooms</a>
+          <a href="https://clarknet.cool.umd.edu/computer-labs">Computer Labs</a>
+          <a href="https://clarknet.cool.umd.edu/building-maps">Building Maps</a>
+        </div>
+      </umd-element-nav-item>
+      <umd-element-nav-item>
+        <a slot="primary-link" href="https://clarknet.cool.umd.edu/campus-systems">Business Tools</a>
+        <div slot="dropdown-links">
+          <a href="https://clarknet.cool.umd.edu/forms">Forms Library</a>
+          <a href="https://clarknet.cool.umd.edu/policies">Policies A–Z</a>
+          <a href="https://clarknet.cool.umd.edu/glossary">Terms We Use</a>
+          <a href="https://clarknet.cool.umd.edu/campus-systems">Campus Systems</a>
+          <a href="https://clarknet.cool.umd.edu/travel-purchasing">Travel &amp; Purchasing</a>
+          <a href="https://clarknet.cool.umd.edu/communications">Communications</a>
+          <a href="https://clarknet.cool.umd.edu/events-visitors">Hosting Events &amp; Visitors</a>
+          <a href="https://clarknet.cool.umd.edu/advancement">Advancement &amp; Giving</a>
+        </div>
+      </umd-element-nav-item>
+      <umd-element-nav-item>
+        <a slot="primary-link" href="https://clarknet.cool.umd.edu/departments">Departments</a>
+        <div slot="dropdown-links">
+          <a href="https://clarknet.cool.umd.edu/departments">All Departments &amp; Institutes</a>
+          <a href="https://clarknet.cool.umd.edu/aerospace-engineering">Aerospace</a>
+          <a href="https://clarknet.cool.umd.edu/bioengineering">Bioengineering</a>
+          <a href="https://clarknet.cool.umd.edu/chemical-biomolecular-engineering">Chemical &amp; Biomolecular</a>
+          <a href="https://clarknet.cool.umd.edu/civil-environmental-engineering">Civil &amp; Environmental</a>
+          <a href="https://clarknet.cool.umd.edu/electrical-computer-engineering">Electrical &amp; Computer</a>
+          <a href="https://clarknet.cool.umd.edu/fire-protection-engineering">Fire Protection</a>
+          <a href="https://clarknet.cool.umd.edu/materials-science-engineering">Materials Science</a>
+          <a href="https://clarknet.cool.umd.edu/mechanical-engineering">Mechanical</a>
+          <a href="https://clarknet.cool.umd.edu/ireap">IREAP</a>
+          <a href="https://clarknet.cool.umd.edu/isr">ISR</a>
+          <a href="https://clarknet.cool.umd.edu/umiacs">UMIACS</a>
+        </div>
+      </umd-element-nav-item>
+      <umd-element-nav-item>
+        <a slot="primary-link" href="https://clarknet.cool.umd.edu/senate">Senate</a>
+      </umd-element-nav-item>
+      <umd-element-nav-item>
+        <a slot="primary-link" href="https://clarknet.cool.umd.edu/contacts">Contacts</a>
+        <div slot="dropdown-links">
+          <a href="https://clarknet.cool.umd.edu/contacts">Contacts</a>
+          <a href="https://clarknet.cool.umd.edu/safety-support">Safety &amp; Support</a>
+        </div>
+      </umd-element-nav-item>
+    </nav>
+
+    <!-- DRAWER:START — mobile / compact navigation. Drawer slots must be
+         DIRECT children of the header, and every link text needs its own
+         <span>. data-child-ref / data-parent-ref are the section directory
+         names under pages/; page-builder/tools/chrome.py uses them to open
+         the right group on each page. -->
+    <div slot="primary-slide-links">
+      <a href="{{ROOT}}pages/people-hr/staff-hiring.html" data-child-ref="people-hr"><span>People &amp; HR</span></a>
+      <a href="https://clarknet.cool.umd.edu/research-administration" data-child-ref="research"><span>Research</span></a>
+      <a href="https://clarknet.cool.umd.edu/rooms" data-child-ref="spaces"><span>Spaces</span></a>
+      <a href="https://clarknet.cool.umd.edu/campus-systems" data-child-ref="business-tools"><span>Business Tools</span></a>
+      <a href="https://clarknet.cool.umd.edu/departments" data-child-ref="departments"><span>Departments</span></a>
+      <a href="https://clarknet.cool.umd.edu/senate"><span>Senate</span></a>
+      <a href="https://clarknet.cool.umd.edu/contacts" data-child-ref="contacts"><span>Contacts</span></a>
+    </div>
+
+    <div slot="primary-slide-secondary-links">
+      <a href="https://clarknet.cool.umd.edu/safety-support"><span>Emergency info</span></a>
+      <a href="https://clarknet.cool.umd.edu/how-do-i"><span>How do I…?</span></a>
+      <a href="https://eng.umd.edu/" target="_blank" rel="noopener"><span>Clark School of Engineering</span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap"> (opens in a new tab)</span></a>
+      <a href="https://eit.umd.edu/" target="_blank" rel="noopener"><span>EIT Help</span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap"> (opens in a new tab)</span></a>
+      <a href="https://umd.edu" target="_blank" rel="noopener"><span>University of Maryland</span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap"> (opens in a new tab)</span></a>
+    </div>
+
+    <div slot="children-slides">
+      <div data-parent-ref="people-hr">
+        <a href="{{ROOT}}pages/people-hr/getting-started.html"><span>Getting Started</span></a>
+        <a href="https://clarknet.cool.umd.edu/faculty-affairs"><span>Faculty Affairs</span></a>
+        <a href="{{ROOT}}pages/people-hr/staff-hiring.html"><span>Staff &amp; Hiring</span></a>
+        <a href="https://clarknet.cool.umd.edu/payroll-benefits"><span>Payroll &amp; Benefits</span></a>
+        <a href="https://clarknet.cool.umd.edu/professional-development"><span>Professional Development</span></a>
+        <a href="https://clarknet.cool.umd.edu/student-support"><span>Supporting Students</span></a>
+        <a href="https://clarknet.cool.umd.edu/academic-integrity"><span>Academic Integrity</span></a>
+      </div>
+      <div data-parent-ref="research">
+        <a href="https://clarknet.cool.umd.edu/research-administration"><span>Research Administration</span></a>
+        <a href="https://clarknet.cool.umd.edu/research-development"><span>Research Development</span></a>
+        <a href="https://clarknet.cool.umd.edu/research-funding"><span>Funding &amp; Deadlines</span></a>
+      </div>
+      <div data-parent-ref="spaces">
+        <a href="https://clarknet.cool.umd.edu/rooms"><span>Meeting Rooms</span></a>
+        <a href="https://clarknet.cool.umd.edu/computer-labs"><span>Computer Labs</span></a>
+        <a href="https://clarknet.cool.umd.edu/building-maps"><span>Building Maps</span></a>
+      </div>
+      <div data-parent-ref="business-tools">
+        <a href="https://clarknet.cool.umd.edu/forms"><span>Forms Library</span></a>
+        <a href="https://clarknet.cool.umd.edu/policies"><span>Policies A–Z</span></a>
+        <a href="https://clarknet.cool.umd.edu/glossary"><span>Terms We Use</span></a>
+        <a href="https://clarknet.cool.umd.edu/campus-systems"><span>Campus Systems</span></a>
+        <a href="https://clarknet.cool.umd.edu/travel-purchasing"><span>Travel &amp; Purchasing</span></a>
+        <a href="https://clarknet.cool.umd.edu/communications"><span>Communications</span></a>
+        <a href="https://clarknet.cool.umd.edu/events-visitors"><span>Hosting Events &amp; Visitors</span></a>
+        <a href="https://clarknet.cool.umd.edu/advancement"><span>Advancement &amp; Giving</span></a>
+      </div>
+      <div data-parent-ref="departments">
+        <a href="https://clarknet.cool.umd.edu/departments"><span>All Departments &amp; Institutes</span></a>
+        <a href="https://clarknet.cool.umd.edu/aerospace-engineering"><span>Aerospace</span></a>
+        <a href="https://clarknet.cool.umd.edu/bioengineering"><span>Bioengineering</span></a>
+        <a href="https://clarknet.cool.umd.edu/chemical-biomolecular-engineering"><span>Chemical &amp; Biomolecular</span></a>
+        <a href="https://clarknet.cool.umd.edu/civil-environmental-engineering"><span>Civil &amp; Environmental</span></a>
+        <a href="https://clarknet.cool.umd.edu/electrical-computer-engineering"><span>Electrical &amp; Computer</span></a>
+        <a href="https://clarknet.cool.umd.edu/fire-protection-engineering"><span>Fire Protection</span></a>
+        <a href="https://clarknet.cool.umd.edu/materials-science-engineering"><span>Materials Science</span></a>
+        <a href="https://clarknet.cool.umd.edu/mechanical-engineering"><span>Mechanical</span></a>
+        <a href="https://clarknet.cool.umd.edu/ireap"><span>IREAP</span></a>
+        <a href="https://clarknet.cool.umd.edu/isr"><span>ISR</span></a>
+        <a href="https://clarknet.cool.umd.edu/umiacs"><span>UMIACS</span></a>
+      </div>
+      <div data-parent-ref="contacts">
+        <a href="https://clarknet.cool.umd.edu/contacts"><span>Contacts</span></a>
+        <a href="https://clarknet.cool.umd.edu/safety-support"><span>Safety &amp; Support</span></a>
+      </div>
+    </div>
+    <!-- DRAWER:END -->
+  </umd-element-navigation-header>

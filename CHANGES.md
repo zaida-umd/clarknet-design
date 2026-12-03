@@ -1,0 +1,328 @@
+# Changes from the live UMD Sites templates
+
+This repo rebuilds a few ClarkNet and ASME pages as static HTML, with corrections.
+This file lists every correction, grouped by **section type**, so the UMD Sites
+team can apply each one once, in the template that renders it. Every site built
+from that template then picks it up.
+
+**For an LLM syncing these changes:** work through the sections below one at a
+time. For each, find the template or component in the UMD Sites renderer that
+produces the "Live" markup, change it to produce the "Reference" markup, and
+keep everything the section doesn't mention as it is. Then check the result:
+
+```bash
+python3 page-builder/tools/check-markup.py --crawl 40 https://clarknet.cool.umd.edu/
+```
+
+and compare a live page with its reference page in `pages/`. Content, such as
+copy, images and links, is not part of this file. Where the reference page
+differs in content, it is because the live content changed, or the link points
+at a page this repo doesn't rebuild.
+
+Each change carries a label (`page-builder/CLAUDE.md`, "Guidance levels"):
+
+- **Defect:** renders wrong, renders nothing, or fails silently. Fix it.
+- **Accessibility:** fails WCAG 2.1 AA. Fix it.
+- **House practice:** how UMD Web Services builds pages. Strongly recommended
+  for consistency with other UMD sites, but a choice.
+
+Design system: `web-components-library@2.2.0`, `web-styles-library@2.2.0`.
+Rule numbers refer to `page-builder/RULES.md`.
+
+## Summary
+
+| Section type | Change | Label | Pages |
+|---|---|---|---|
+| Header | Use the header's own `sticky`, not the sticky wrapper | Defect | every page |
+| Header | Dropdown links as bare `<a>` in a `<div>` | Defect | every page |
+| Footer | `data-display="mega"`, not `type="mega"` | Defect | every page |
+| Footer | Contact links: `aria-label`, not a hidden span; external links only | Defect | every page |
+| Footer | Address lines in `<span>`s | Defect | every page |
+| All sections | Width lock follows the component (1600px for most) | House practice | every page |
+| All sections | `umd-layout-grid-gap-*`, not `umd-grid-gap-*` | Defect (deprecated) | most pages |
+| Hero | Drop `data-feature` | Defect | home |
+| Stats | Drop `data-four-across`; fill row height | Defect | home |
+| Section intro + cards | One section, not two | House practice | home |
+| Pathway | No width lock around it | Defect | home |
+| News | Four articles in four columns, not three | House practice | home |
+| Rich text | Heading above the rich-text block; drop `site-rt-h`/`site-md` CSS | House practice | home |
+
+---
+
+## Header
+
+### Use the header's own `sticky`
+**Label:** Defect · **Rule:** §4, COMMON-MISTAKES 2.3
+
+The header is wrapped in `umd-element-navigation-sticky`. The header has its own
+sticky behaviour, built for it. Wrapping it adds a second sticky container
+around one that already manages its own state on scroll.
+
+Live:
+```html
+<umd-element-navigation-sticky>
+  <div slot="content" class="umd-layout-space-horizontal-larger">
+    <umd-element-navigation-header>…</umd-element-navigation-header>
+  </div>
+</umd-element-navigation-sticky>
+```
+
+Reference:
+```html
+<umd-element-navigation-header sticky class="umd-layout-space-horizontal-full">…</umd-element-navigation-header>
+```
+
+### Dropdown links as bare anchors
+**Label:** Defect · **Rule:** registry `umd-element-nav-item`
+
+Live wraps dropdown links in `<nav slot="dropdown-links"><ul><li><a>`. The
+component reads a `<div>` of bare `<a>` elements.
+
+Live:
+```html
+<nav slot="dropdown-links"><ul><li><a href="/getting-started">Getting Started</a></li>…</ul></nav>
+```
+
+Reference:
+```html
+<div slot="dropdown-links">
+  <a href="/getting-started">Getting Started</a>
+  …
+</div>
+```
+
+### Drawer links carry a `<span>` and matching refs
+**Label:** Defect · **Rule:** registry `umd-element-navigation-header`
+
+In the mobile drawer, each link's text needs its own `<span>` for the
+selected-state underline, and each `data-child-ref` needs a matching
+`data-parent-ref` group in `slot="children-slides"`. Name the refs after the
+section (`people-hr`), not its position (`nav-0`), so reordering the menu
+doesn't break them.
+
+```html
+<div slot="primary-slide-links">
+  <a href="/staff-hiring" data-child-ref="people-hr"><span>People &amp; HR</span></a>
+  …
+</div>
+<div slot="children-slides">
+  <div data-parent-ref="people-hr">
+    <a href="/getting-started"><span>Getting Started</span></a>
+    …
+  </div>
+</div>
+```
+
+---
+
+## Footer
+
+### `data-display`, not `type`
+**Label:** Defect (deprecated) · **Rule:** registry `umd-element-footer`
+
+`type="mega"` is the deprecated attribute name. It still works, but only while
+the design system keeps the old name.
+
+Live: `<umd-element-footer type="mega">` · Reference: `<umd-element-footer data-display="mega">`
+
+The ASME template has the same change: `type="simple"` becomes
+`data-display="simple"`, or no attribute at all, since simple is the default.
+
+### Contact links
+**Label:** Defect · **Rule:** §42, design system bug `footer-contact-links`
+
+The footer rebuilds every contact link from its text and opens it in a new tab.
+Three things follow:
+
+1. The visually hidden " (opens in a new tab)" span shows on screen. Put the
+   full label in `aria-label` instead.
+2. Internal links (`/contacts`, `/safety-support`) open in a new tab. Keep
+   contact links to ones that should, and move internal links to a link
+   column. The reference puts Contacts and Safety &amp; Support at the top of
+   the "School" column.
+3. Four or more links don't wrap. Keep it to three or fewer.
+
+Live:
+```html
+<div slot="contact-links">
+  <a href="/contacts">Contacts</a>
+  <a href="/safety-support">Safety &amp; Support</a>
+  <a href="https://eit.umd.edu/" target="_blank" rel="noopener">EIT Service Desk<svg…/><span style="position:absolute;…"> (opens in a new tab)</span></a>
+  <a href="https://ask.eng.umd.edu/" …>Engineering knowledge base…</a>
+</div>
+```
+
+Reference:
+```html
+<div slot="contact-links">
+  <a href="https://eit.umd.edu/" target="_blank" rel="noopener" aria-label="EIT Service Desk (opens in a new tab)">EIT Service Desk</a>
+  <a href="https://ask.eng.umd.edu/" target="_blank" rel="noopener" aria-label="Engineering knowledge base (opens in a new tab)">Engineering knowledge base</a>
+</div>
+```
+
+The external-link icon is dropped too: the footer discards inner markup when it
+rebuilds the link. When the design system fixes this, the span and icon can
+come back.
+
+### Address lines in spans
+**Label:** Defect · **Rule:** registry `umd-element-footer`
+
+On the dark footer, only `p`, `a` and `span` are coloured. Bare text and `<br>`
+render black on black.
+
+Live: `<address slot="address">A. James Clark School of Engineering<br>University of Maryland, College Park, MD 20742</address>`
+
+Reference: `<address slot="address"><span>A. James Clark School of Engineering</span><span>University of Maryland, College Park, MD 20742</span></address>`
+
+---
+
+## All sections
+
+### Width lock follows the component
+**Label:** House practice · **Rule:** §12, §18, COMMON-MISTAKES 2.4
+
+Every live section uses the 1280px lock (`umd-layout-space-horizontal-normal`).
+The design system's own full-width components, including the hero, pathway,
+footer and card carousel, all lock at 1600px. So on screens wider than about
+1300px, body content starts further in than the hero headline and footer above
+and below it. The edges don't line up.
+
+The lock depends on what the section holds:
+
+| Section holds | Lock |
+|---|---|
+| Section intro, card or article grid, stats, banner promo | `umd-layout-space-horizontal-larger` (1600px) |
+| Rich text | `umd-layout-space-horizontal-small` (992px), for reading width |
+| Quote | `umd-layout-space-horizontal-normal` (1280px) |
+| Hero, pathway, brand chevron promo, card carousel | none: they set their own |
+
+In the reference home page at 1600px wide, the hero headline, stats, cards,
+banner, news, pathway and footer columns all start 64px from the left edge.
+
+### Current grid class names
+**Label:** Defect (deprecated) · **Rule:** COMMON-MISTAKES 2.5
+
+`umd-grid-gap-three` is deprecated; use `umd-layout-grid-gap-three`. The old name
+works only while the styles package keeps the alias.
+
+---
+
+## Hero
+
+### Drop `data-feature`
+**Label:** Defect · **Rule:** COMMON-MISTAKES 2.1
+
+`data-feature="animation"` is not a design system attribute, so it does
+nothing. The hero's own attribute is `data-animation`. Remove `data-feature`,
+or switch to `data-animation` if the animation is wanted. Check it on the page
+first: the reference leaves it off.
+
+---
+
+## Stats
+
+### Drop `data-four-across`; fill the row height
+**Label:** Defect · **Rule:** §9, COMMON-MISTAKES 2.1
+
+`data-four-across` is not a design system attribute. The four-column grid
+already puts four across. Block stats also need
+`umd-layout-grid-child-fill-height`, so stats with longer sub-text don't leave
+their neighbours shorter.
+
+Reference:
+```html
+<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
+  <div class="umd-layout-grid-gap-four">
+    <umd-element-stat data-display="block" data-decoration-line="" class="umd-layout-grid-child-fill-height">…</umd-element-stat>
+    …
+  </div>
+</section>
+```
+
+---
+
+## Section intro followed by cards
+
+### One section, not two
+**Label:** House practice · **Rule:** §12 (example), COMMON-MISTAKES 1.9
+
+Live renders the intro and the grid it introduces as two sections, so a full
+landing-page gap separates a heading from its own cards. Put both in one
+section, with the headline gap between them.
+
+Reference:
+```html
+<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
+  <umd-element-section-intro include-separator="">…</umd-element-section-intro>
+  <div class="umd-layout-grid-gap-three umd-layout-space-vertical-headline-large">
+    <umd-element-card …>…</umd-element-card>
+  </div>
+</section>
+```
+
+When a section-intro section is followed by an accordion or other content
+section, the same applies: the intro belongs to the section it introduces.
+
+---
+
+## Pathway
+
+### No width lock around it
+**Label:** Defect · **Rule:** §12, §24
+
+The pathway sets its own 1600px lock. Inside a 1280px section it is narrowed and
+padded a second time, so it sits narrower than everything around it.
+
+Live: `<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing"><umd-element-pathway …>`
+
+Reference: `<section class="umd-layout-space-vertical-landing"><umd-element-pathway …>`
+
+A pathway with `data-theme="dark"` or `"maryland"` also hits the design system
+bug `pathway-standard-theme`. See the Getting Started page notes, once that page
+is rebuilt.
+
+---
+
+## News
+
+### Four articles, four columns
+**Label:** House practice · **Rule:** COMMON-MISTAKES 1.5
+
+Four articles in a three-column grid leave one alone on the second row. The
+template should pick the column count from the number of items: four columns
+for four, three for three or six.
+
+---
+
+## Rich text
+
+### Heading above the rich-text block
+**Label:** House practice · **Rule:** §18, §40
+
+`.umd-text-rich-advanced` sets every direct child to 18px. Live puts the section
+heading inside the block and adds its own CSS (`site-rt-h`, `site-md`) to undo
+that. Put the heading above the block instead; then none of that CSS is needed,
+and the house class names, which don't follow the `umd-<namespace>-` pattern,
+go with it.
+
+Reference:
+```html
+<section class="umd-layout-space-horizontal-small umd-layout-space-vertical-landing">
+  <h2 class="umd-sans-largest text-black umd-layout-space-vertical-headline-large">About ClarkNet</h2>
+  <div class="umd-text-rich-advanced">…</div>
+</section>
+```
+
+List items hold their text directly, not in a `<div>`.
+
+---
+
+## Content suggestions
+
+Not template changes. These are for site owners, and are listed here so the
+Site Builder's Ask Claude can make the same suggestion.
+
+- **Home hero eyebrow.** "A. James Clark School of Engineering" names the
+  parent unit, which the page already says. An eyebrow works best as a short
+  label for the page's own message, or not at all (COMMON-MISTAKES 1.1). Kept
+  in the reference, pending a decision.
