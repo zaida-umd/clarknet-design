@@ -42,7 +42,7 @@ Rule numbers refer to `page-builder/RULES.md`.
 | All sections | `umd-layout-grid-gap-*`, not `umd-grid-gap-*` | Defect (deprecated) | most pages |
 | Hero | Standard hero, not overlay; drop `data-feature` | House practice / Defect | home |
 | Hero + stats | Stats on a dark band that runs on from the dark hero | House practice | home |
-| Stats | Plain stats at the default size, dark theme, label in a `<div>`; drop `data-four-across` | Defect / House practice | home |
+| Stats | Block stats: no accent line, label in a `<div>`, no dark theme, fill row height; drop `data-four-across` | Defect / House practice | home |
 | Section intro + cards | One section, not two | House practice | home |
 | Pathway | No width lock around it | Defect | home |
 | News | Four articles in four columns, not three | House practice | home |
@@ -263,19 +263,18 @@ hero instead of a separate gray strip below it. Two pieces make the join:
 </section>
 ```
 
-### Plain stats, not cards
-**Label:** Defect (attribute) · House practice (variant) ·
-**Rule:** LAYOUT-PATTERNS "Stat Card Grid", §9, §14
+### Block stats: how UMD Web Services builds them
+**Label:** Defect (attribute, theme) · House practice (accent line) ·
+**Rule:** LAYOUT-PATTERNS "Stat Card Grid", §9
 
-On the dark band, the stats work best as plain stats: the number, label and
-source straight on the black, at the default size (96px numbers), not the
-large size and not the block card.
-
-- **`data-theme="dark"` on each stat.** Theme does not cascade from the band
-  (§14). It makes the number gold and the label white.
+- **No accent line.** `data-decoration-line` is for plain stats. The block card
+  has its own red top border.
 - **Label and source in a `<div>`:** `<div slot="text"><p>…</p></div>`, the
   same for `sub-text`.
-- **No accent line.** The reference leaves `data-decoration-line` off.
+- **No `data-theme="dark"` on a block stat**, even on a dark band. It turns the
+  number gold and the label white but leaves the card light gray, so the label
+  disappears. The light card on the black band is the intended look.
+- **Equal heights:** `umd-layout-grid-child-fill-height` on each stat.
 - **`data-four-across` removed.** It is not a design system attribute; the
   four-column grid already puts four across.
 
@@ -290,16 +289,12 @@ Live:
 
 Reference:
 ```html
-<umd-element-stat data-theme="dark">
+<umd-element-stat data-display="block" class="umd-layout-grid-child-fill-height">
   <span slot="stat">5,017</span>
   <div slot="text"><p>Undergraduate students</p></div>
   <div slot="sub-text"><p>Fall 2026</p></div>
 </umd-element-stat>
 ```
-
-If a template does use block stats (the card variant), it must **not** put
-`data-theme="dark"` on them: the card stays light gray while the label turns
-white, so the label disappears. Block stats on a dark band stay unthemed.
 
 ### Measured alignment
 With the standard hero, the hero text, stats, section intros, cards, overlay
