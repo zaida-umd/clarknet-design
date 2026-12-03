@@ -46,7 +46,7 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Section intro + cards | One section, not two | House practice | home |
 | Pathway | No width lock around it | Defect | home |
 | News | Four articles in four columns, not three | House practice | home |
-| Headed sections | Section intro wide for a heading over a grid | House practice | home |
+| Headed sections | One 22px all-caps heading style for labelled grids and About | House practice | home |
 | Rich text | Rule above a 22px caps heading, outside the rich-text block; drop `site-rt-h`/`site-md` CSS | House practice | home |
 | Cards | "Quick answers" as light overlay cards, not a second grid of standard cards | House practice | home |
 | Last section | No bottom margin on a dark section that sits on the footer | Defect | every page |
@@ -347,13 +347,14 @@ is rebuilt.
 
 ## Headed sections
 
-### Section intro wide for a heading over a grid
-**Label:** House practice · **Rule:** LAYOUT-PATTERNS (section intro wide)
+### One heading style for labelled grids and the About block
+**Label:** House practice · **Rule:** LAYOUT-PATTERNS "Horizontal Rules"
 
 Live sets these headings as bare `<h2 class="umd-sans-largest …">`, next to
 section intros elsewhere on the page, so headings on one page come in several
-styles. A heading with no intro text over a grid of cards or articles is a
-section intro wide.
+styles. "Quick answers", "News and announcements" and "About ClarkNet" now share
+one quiet label: a 22px all-caps heading. Only About ClarkNet has a rule above
+it (see Rich text).
 
 Live:
 ```html
@@ -362,14 +363,11 @@ Live:
 
 Reference:
 ```html
-<umd-element-section-intro-wide class="umd-layout-space-vertical-landing-child">
-  <h2 slot="headline">Quick answers</h2>
-</umd-element-section-intro-wide>
+<h2 class="umd-sans-larger-bold text-black mb-md" style="text-transform: uppercase;">Quick answers</h2>
 ```
 
-Used for "Quick answers" and "News and announcements". A heading with a
-sentence of intro text keeps `umd-element-section-intro`, as "What do you need
-to do?" does.
+A heading with a sentence of intro text keeps `umd-element-section-intro`, as
+"What do you need to do?" does.
 
 ---
 
