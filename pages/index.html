@@ -1246,12 +1246,17 @@
   <main id="main-content" tabindex="-1">
 
     <!-- HERO — Section type: Hero. CHANGES.md "Hero".
+         Standard hero, the default (RULES.md §22): no data-display. The overlay variant
+         centres its lock in a box 60px narrower than the page, so on wide
+         screens its text sat 30px left of every section below
+         (ds-known-issues: hero-overlay-text-offset). The standard hero
+         centres on the full width and lines up.
          data-feature is not a design system attribute and was removed.
          A dark stats band follows, so the wrapper has no vertical spacing:
          its bottom margin would cut a white strip between the two
          (RULES.md §19, §23). -->
     <div>
-      <umd-element-hero data-display="overlay" data-theme="dark">
+      <umd-element-hero data-theme="dark">
         <img slot="image" src="../images/home/graphic-home-hero.png" alt="" />
         <p slot="eyebrow">A. James Clark School of Engineering</p>
         <h1 slot="headline">Everything Clark School faculty and staff need, in one place</h1>
@@ -1354,7 +1359,9 @@
          so the page doesn't run two grids of the same standard card in a
          row (/evaluate-design, card variety). 1600px lock. -->
     <section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
-      <h2 class="umd-sans-largest text-black umd-layout-space-vertical-headline-large">Quick answers</h2>
+      <umd-element-section-intro-wide class="umd-layout-space-vertical-landing-child">
+        <h2 slot="headline">Quick answers</h2>
+      </umd-element-section-intro-wide>
       <div class="umd-layout-grid-gap-three">
         <umd-element-card-overlay>
           <p slot="eyebrow">Find a form</p>
@@ -1394,7 +1401,9 @@
          Four articles in a three-column grid left one alone on a second row.
          Four columns keeps them in one row. 1600px lock. -->
     <section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
-      <h2 class="umd-sans-largest umd-layout-space-vertical-headline-large">News and announcements</h2>
+      <umd-element-section-intro-wide class="umd-layout-space-vertical-landing-child">
+        <h2 slot="headline">News and announcements</h2>
+      </umd-element-section-intro-wide>
       <div class="umd-layout-grid-gap-four">
         <umd-element-article data-visual-bordered="true">
           <p slot="eyebrow">Engineering Senate</p>
@@ -1443,13 +1452,17 @@
     </section>
 
     <!-- RICH TEXT — Section type: Text. CHANGES.md "Rich text".
+         A rule above a 22px all-caps heading: a quieter label than a section
+         heading, for a closing "about" block (LAYOUT-PATTERNS.md "Horizontal
+         Rules", standalone divider).
          The heading sits above the rich-text block, not inside it: the block
          sets every direct child to 18px, which is why the live page needed
          its own site-rt-h / site-md CSS to undo that (RULES.md §18). With the
          heading outside, none of that CSS is needed. Rich text uses the
          992px lock (RULES.md §18). -->
     <section class="umd-layout-space-horizontal-small umd-layout-space-vertical-landing">
-      <h2 class="umd-sans-largest text-black umd-layout-space-vertical-headline-large">About ClarkNet</h2>
+      <hr class="umd-text-divider" />
+      <h2 class="umd-sans-larger-bold text-black mb-md" style="text-transform: uppercase;">About ClarkNet</h2>
       <div class="umd-text-rich-advanced">
         <p>ClarkNet is the administrative portal for faculty and staff of the A. James Clark School of Engineering at the University of Maryland. Its mission is to:</p>
         <ul>

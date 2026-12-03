@@ -40,14 +40,15 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Footer | Address lines in `<span>`s | Defect | every page |
 | All sections | Width lock follows the component (1600px for most) | House practice | every page |
 | All sections | `umd-layout-grid-gap-*`, not `umd-grid-gap-*` | Defect (deprecated) | most pages |
-| Hero | Drop `data-feature` | Defect | home |
+| Hero | Standard hero, not overlay; drop `data-feature` | House practice / Defect | home |
 | Hero + stats | Stats on a dark band that runs on from the dark hero | House practice | home |
 | Stats | Block stats: no accent line, label in a `<div>`, no dark theme, fill row height; drop `data-four-across` | Defect / House practice | home |
 | Section intro + cards | One section, not two | House practice | home |
 | Pathway | No width lock around it | Defect | home |
 | News | Four articles in four columns, not three | House practice | home |
-| Rich text | Heading above the rich-text block; drop `site-rt-h`/`site-md` CSS | House practice | home |
-| Cards | "Quick answers" as overlay cards, not a second grid of standard cards | House practice (proposed) | home |
+| Headed sections | Section intro wide for a heading over a grid | House practice | home |
+| Rich text | Rule above a 22px caps heading, outside the rich-text block; drop `site-rt-h`/`site-md` CSS | House practice | home |
+| Cards | "Quick answers" as light overlay cards, not a second grid of standard cards | House practice | home |
 | Last section | No bottom margin on a dark section that sits on the footer | Defect | every page |
 
 ---
@@ -212,13 +213,29 @@ works only while the styles package keeps the alias.
 
 ## Hero
 
+### Standard hero, not overlay
+**Label:** House practice · **Rule:** §22, design system bug `hero-overlay-text-offset`
+
+The standard hero is the default; the overlay is a deliberate choice for its
+panel effect. It also has a layout bug in 2.2.0: it centres its 1600px lock in a
+box 60px narrower than the page, so on screens wider than about 1660px its text
+sits 30px left of every section below. The design system's own QA page for the
+overlay hero shows the same offset. The standard hero centres on the full
+width, so its text lines up with the stats, cards and pathway at every width.
+
+`standard` is not a value the hero reads. The standard layout is what it renders
+when `data-display` is absent, so omit the attribute.
+
+Live: `<umd-element-hero data-display="overlay" data-theme="dark" data-feature="animation">`
+
+Reference: `<umd-element-hero data-theme="dark">`
+
 ### Drop `data-feature`
 **Label:** Defect · **Rule:** COMMON-MISTAKES 2.1
 
 `data-feature="animation"` is not a design system attribute, so it does
-nothing. The hero's own attribute is `data-animation`. Remove `data-feature`,
-or switch to `data-animation` if the animation is wanted. Check it on the page
-first: the reference leaves it off.
+nothing. The hero's own attribute is `data-animation`. Check the animation on
+the page before adding it; the reference leaves it off.
 
 ---
 
@@ -227,7 +244,7 @@ first: the reference leaves it off.
 ### On a dark band, joined to the hero
 **Label:** House practice · **Rule:** §19, §23
 
-The stats follow a dark overlay hero. On a black band they read as part of the
+The stats follow a dark hero. On a black band they read as part of the
 hero instead of a separate gray strip below it. Two pieces make the join:
 
 1. The hero's wrapper has **no** vertical spacing class. Its bottom margin is
@@ -237,7 +254,7 @@ hero instead of a separate gray strip below it. Two pieces make the join:
 
 ```html
 <div>
-  <umd-element-hero data-display="overlay" data-theme="dark">…</umd-element-hero>
+  <umd-element-hero data-theme="dark">…</umd-element-hero>
 </div>
 <section class="umd-layout-background-full-dark umd-layout-space-vertical-landing">
   <div class="umd-layout-space-horizontal-larger">
@@ -279,14 +296,10 @@ Reference:
 </umd-element-stat>
 ```
 
-### Known design system bug: hero text 30px left on wide screens
-**Label:** Defect (design system) · **Tracked:** `hero-overlay-text-offset`
-
-On screens wider than about 1660px, the overlay hero's text starts 30px left
-of the stats, cards and every other locked section. The hero narrows its text
-container by 60px to leave room for its pause button, then centres its 1600px
-lock inside that narrower box. Below that width nothing moves. There is no
-page-level fix short of a shadow-DOM override; it needs an upstream fix.
+### Measured alignment
+With the standard hero, the hero text, stats, section intros, cards, overlay
+cards and news all start at the same left edge: 24px at 390 and 768px wide,
+48px at 1024, 64px at 1280 and 1600, and 215px at 1920.
 
 ---
 
@@ -332,6 +345,34 @@ is rebuilt.
 
 ---
 
+## Headed sections
+
+### Section intro wide for a heading over a grid
+**Label:** House practice · **Rule:** LAYOUT-PATTERNS (section intro wide)
+
+Live sets these headings as bare `<h2 class="umd-sans-largest …">`, next to
+section intros elsewhere on the page, so headings on one page come in several
+styles. A heading with no intro text over a grid of cards or articles is a
+section intro wide.
+
+Live:
+```html
+<h2 class="umd-sans-largest umd-layout-space-vertical-headline-large">Quick answers</h2>
+```
+
+Reference:
+```html
+<umd-element-section-intro-wide class="umd-layout-space-vertical-landing-child">
+  <h2 slot="headline">Quick answers</h2>
+</umd-element-section-intro-wide>
+```
+
+Used for "Quick answers" and "News and announcements". A heading with a
+sentence of intro text keeps `umd-element-section-intro`, as "What do you need
+to do?" does.
+
+---
+
 ## News
 
 ### Four articles, four columns
@@ -345,19 +386,20 @@ for four, three for three or six.
 
 ## Rich text
 
-### Heading above the rich-text block
-**Label:** House practice · **Rule:** §18, §40
+### Rule and a 22px caps heading, above the rich-text block
+**Label:** House practice · **Rule:** §18, §40, LAYOUT-PATTERNS "Horizontal Rules"
 
-`.umd-text-rich-advanced` sets every direct child to 18px. Live puts the section
-heading inside the block and adds its own CSS (`site-rt-h`, `site-md`) to undo
-that. Put the heading above the block instead; then none of that CSS is needed,
-and the house class names, which don't follow the `umd-<namespace>-` pattern,
-go with it.
+A closing "about" block takes a quieter label than a section heading: a rule,
+then a 22px all-caps heading. The heading sits above the rich-text block, not
+inside it: `.umd-text-rich-advanced` sets every direct child to 18px, which is
+why the live page needed its own `site-rt-h`/`site-md` CSS. With the heading
+outside, that CSS and its class names go.
 
 Reference:
 ```html
 <section class="umd-layout-space-horizontal-small umd-layout-space-vertical-landing">
-  <h2 class="umd-sans-largest text-black umd-layout-space-vertical-headline-large">About ClarkNet</h2>
+  <hr class="umd-text-divider" />
+  <h2 class="umd-sans-larger-bold text-black mb-md" style="text-transform: uppercase;">About ClarkNet</h2>
   <div class="umd-text-rich-advanced">…</div>
 </section>
 ```
@@ -368,14 +410,12 @@ List items hold their text directly, not in a `<div>`.
 
 ## Cards
 
-### "Quick answers" as overlay cards (proposed)
+### "Quick answers" as light overlay cards
 **Label:** House practice · **Rule:** `/evaluate-design` card variety
 
-The home page runs two grids of bordered standard cards in a row. The second
+The home page ran two grids of bordered standard cards in a row. The second
 set has no images, which is what the overlay card's colour variant is for: no
-`type="image"`, no image. The reference uses the light colour variant. The dark
-variant (`data-theme="dark"`) also works, but puts three black tiles directly
-above the black banner promo.
+`type="image"`, no image, and no `data-theme`, which keeps it light.
 
 ```html
 <umd-element-card-overlay>
