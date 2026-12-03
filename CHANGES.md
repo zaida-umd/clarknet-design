@@ -42,7 +42,7 @@ Rule numbers refer to `page-builder/RULES.md`.
 | All sections | `umd-layout-grid-gap-*`, not `umd-grid-gap-*` | Defect (deprecated) | most pages |
 | Hero | Standard hero, not overlay; drop `data-feature` | House practice / Defect | home |
 | Hero + stats | Stats on a dark band that runs on from the dark hero | House practice | home |
-| Stats | Plain large stats with the accent line, dark theme, label in a `<div>`; drop `data-four-across` | Defect / House practice | home |
+| Stats | Plain stats at the default size, dark theme, label in a `<div>`; drop `data-four-across` | Defect / House practice | home |
 | Section intro + cards | One section, not two | House practice | home |
 | Pathway | No width lock around it | Defect | home |
 | News | Four articles in four columns, not three | House practice | home |
@@ -267,16 +267,15 @@ hero instead of a separate gray strip below it. Two pieces make the join:
 **Label:** Defect (attribute) · House practice (variant) ·
 **Rule:** LAYOUT-PATTERNS "Stat Card Grid", §9, §14
 
-On the dark band, the stats are plain stats, not the block card: the number,
-label and source straight on the black, at the large size (112px numbers at
-1440px wide), each with the accent line on its left.
+On the dark band, the stats work best as plain stats: the number, label and
+source straight on the black, at the default size (96px numbers), not the
+large size and not the block card.
 
 - **`data-theme="dark"` on each stat.** Theme does not cascade from the band
   (§14). It makes the number gold and the label white.
 - **Label and source in a `<div>`:** `<div slot="text"><p>…</p></div>`, the
   same for `sub-text`.
-- **`data-visual-size="large"` and `data-decoration-line="true"`** for the
-  large size and the line.
+- **No accent line.** The reference leaves `data-decoration-line` off.
 - **`data-four-across` removed.** It is not a design system attribute; the
   four-column grid already puts four across.
 
@@ -291,7 +290,7 @@ Live:
 
 Reference:
 ```html
-<umd-element-stat data-visual-size="large" data-theme="dark" data-decoration-line="true">
+<umd-element-stat data-theme="dark">
   <span slot="stat">5,017</span>
   <div slot="text"><p>Undergraduate students</p></div>
   <div slot="sub-text"><p>Fall 2026</p></div>
