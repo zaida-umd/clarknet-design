@@ -13,7 +13,7 @@ That is the file to hand an LLM that is updating the UMD Sites templates.
 | Reference page | Rebuilt from |
 |---|---|
 | `pages/index.html` | https://clarknet.cool.umd.edu/ |
-| `pages/people-hr/getting-started.html` | https://clarknet.cool.umd.edu/getting-started (to do) |
+| `pages/people-hr/getting-started.html` | https://clarknet.cool.umd.edu/getting-started |
 | `pages/people-hr/staff-hiring.html` | https://clarknet.cool.umd.edu/staff-hiring (to do) |
 | `pages/asme/index.html` | https://asme.cool.umd.edu/ (main content only, under ClarkNet's chrome; to do) |
 

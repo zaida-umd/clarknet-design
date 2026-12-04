@@ -50,6 +50,12 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Rich text | Rule above a 22px caps heading, outside the rich-text block; drop `site-rt-h`/`site-md` CSS | House practice | home |
 | Cards | "Quick answers" as light overlay cards, not a second grid of standard cards | House practice | home |
 | Last section | No bottom margin on a dark section that sits on the footer | Defect | every page |
+| Interior pages | Breadcrumb after the hero, links side by side, not in `<li>` | Defect | interior pages |
+| Interior pages | Interior spacing classes, not landing ones | House practice | interior pages |
+| Interior pages | A plain heading, not the landing-only section intro | House practice | getting-started |
+| Interior pages | Text and accordions in an 800px column, on the page's left edge | House practice | getting-started |
+| Accordion | Body wrapped in `umd-text-rich-advanced` | Defect | getting-started |
+| Pathway | Standard Maryland pathway with no image → banner promo | Defect | getting-started |
 
 ---
 
@@ -339,9 +345,46 @@ Live: `<section class="umd-layout-space-horizontal-normal umd-layout-space-verti
 
 Reference: `<section class="umd-layout-space-vertical-landing"><umd-element-pathway …>`
 
-A pathway with `data-theme="dark"` or `"maryland"` also hits the design system
-bug `pathway-standard-theme`. See the Getting Started page notes, once that page
-is rebuilt.
+### A Maryland pathway with no image: use a banner promo
+**Label:** Defect · **Rule:** §5, §21, `ds-known-issues.json` `pathway-standard-theme`
+
+Getting Started ends on a standard pathway with `data-theme="maryland"` and no
+image. A standard pathway with a dark or Maryland theme paints its coloured text
+column only to the height of the text and pads it only on the image side, so
+with no image the red reads as a box with text against its edges. No wrapper
+hides it for Maryland, and the pathway is a landing-page component anyway. A
+banner promo carries the same headline, text and action on any page type.
+
+Live:
+```html
+<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">
+  <umd-element-pathway data-theme="maryland">
+    <span slot="eyebrow">Questions?</span>
+    <h2 slot="headline">Your business officer is the best place to start</h2>
+    <p slot="text">…</p>
+    <div slot="actions">
+      <umd-element-call-to-action data-display="outline" data-theme="dark">…</umd-element-call-to-action>
+    </div>
+  </umd-element-pathway>
+</section>
+```
+
+Reference:
+```html
+<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-interior">
+  <umd-element-banner-promo>
+    <h2 slot="headline">Your business officer is the best place to start</h2>
+    <p slot="text">…</p>
+    <div slot="actions">
+      <umd-element-call-to-action data-display="primary">…</umd-element-call-to-action>
+    </div>
+  </umd-element-banner-promo>
+</section>
+```
+
+The banner promo has no eyebrow slot, so "Questions?" is dropped (see Content
+suggestions). The default gold banner needs a primary CTA, not the outline-dark
+one the red pathway used.
 
 ---
 
@@ -441,6 +484,139 @@ Reference: `<div><umd-element-brand-chevron-promo …>`
 
 ---
 
+## Interior pages
+
+Getting Started is an interior page: one topic, read top to bottom. The live
+template builds it from landing-page parts. These changes apply to every page
+built from the interior template.
+
+### Breadcrumb after the hero, links side by side
+**Label:** Defect · **Rule:** §21, `ds-known-issues.json` `breadcrumb-list-items`
+
+Live puts the breadcrumb above the hero, and puts each link in an `<li>`. The
+breadcrumb draws its separators and colours on the assumption that the links
+are siblings, so the `<li>` form renders as one run-on string with the colours
+reversed. Until the design system supports list items, put the links side by
+side and mark the current page with a `<p>`. The breadcrumb follows the hero, in
+its own wrapper with the page's width lock and interior spacing.
+
+Live:
+```html
+<div class="umd-layout-space-horizontal-normal">
+  <umd-element-breadcrumb>
+    <ol slot="paths">
+      <li><a href="/">Home</a></li>
+      <li><a href="/staff-hiring">People &amp; HR</a></li>
+      <li><span aria-current="page">Getting Started</span></li>
+    </ol>
+  </umd-element-breadcrumb>
+</div>
+<div class="umd-layout-space-vertical-landing">
+  <umd-element-hero-minimal data-theme="dark">…</umd-element-hero-minimal>
+</div>
+```
+
+Reference:
+```html
+<div>
+  <umd-element-hero-minimal data-theme="dark">…</umd-element-hero-minimal>
+</div>
+<div class="umd-layout-space-horizontal-larger umd-layout-space-vertical-interior">
+  <umd-element-breadcrumb>
+    <div slot="paths">
+      <a href="/" aria-label="Return Home"><span aria-hidden="true">Home</span></a>
+      <a href="/staff-hiring"><span>People &amp; HR</span></a>
+      <p aria-label="Current Page"><span>Getting Started</span></p>
+    </div>
+  </umd-element-breadcrumb>
+</div>
+```
+
+The hero wrapper carries no spacing class: the breadcrumb wrapper provides it.
+
+### Interior spacing, not landing spacing
+**Label:** House practice · **Rule:** §21
+
+Live gives every section `umd-layout-space-vertical-landing` (80px–120px). An
+interior page uses `umd-layout-space-vertical-interior` (56px, 80px from
+1024px), and `umd-layout-space-vertical-interior-child` (32px) under a heading.
+
+Live: `<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">`
+
+Reference: `<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-interior">`
+
+The lock moves from 1280px to 1600px so every section shares one left edge with
+the header, hero and breadcrumb (see "Width lock follows the component").
+
+### A plain heading, not the section intro
+**Label:** House practice · **Rule:** §21
+
+The section intro is a landing-page component: centred, all caps, with a red
+rule above. On an interior page it turns a list heading into a banner, and
+centres it over left-aligned content. An interior heading is a 22px bold `h2`
+with its intro sentence as rich text.
+
+Live:
+```html
+<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">
+  <umd-element-section-intro include-separator="">
+    <h2 slot="headline">Your checklist</h2>
+    <p slot="text">Work through these in order. …</p>
+  </umd-element-section-intro>
+</section>
+<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">
+  <div>
+    <umd-element-accordion-item …>…</umd-element-accordion-item>
+    …
+  </div>
+</section>
+```
+
+Reference:
+```html
+<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-interior">
+  <div class="max-w-[800px]">
+    <h2 class="umd-sans-larger-bold text-black mb-md">Your checklist</h2>
+    <div class="umd-text-rich-advanced umd-layout-space-vertical-interior-child">
+      <p>Work through these in order. …</p>
+    </div>
+    <umd-element-accordion-item>…</umd-element-accordion-item>
+    …
+  </div>
+</section>
+```
+
+The heading and its accordions are one section, not two.
+
+### Text in an 800px column on the page's left edge
+**Label:** House practice · **Rule:** §21, §32
+
+Running text and accordion rows read poorly at 1280px or 1600px. The interior
+template caps them at 800px with `max-w-[800px]`, inside the same 1600px lock as
+everything else, so the column starts on the page's left edge, under the
+breadcrumb and the cards. Cards and banners keep the full width.
+
+---
+
+## Accordion
+
+### Wrap the body in rich text
+**Label:** Defect · **Rule:** §18, COMMON-MISTAKES 2.2
+
+The accordion leaves its `text` slot unstyled on purpose. Without a rich-text
+wrapper, its lists and links render as browser defaults: blue underlined links
+and unspaced lists.
+
+Live: `<umd-element-accordion-item data-theme="light"><p slot="headline">…</p><div slot="text"><ul>…</ul></div></umd-element-accordion-item>`
+
+Reference: `<umd-element-accordion-item><p slot="headline">…</p><div slot="text" class="umd-text-rich-advanced"><ul>…</ul></div></umd-element-accordion-item>`
+
+`data-theme="light"` is the default and can go. `<site-term>` glossary terms
+inside the body are UMD Sites' own element and are kept as they are; the
+reference repo doesn't load its script, so they render as plain text here.
+
+---
+
 ## Content suggestions
 
 Not template changes. These are for site owners, and are listed here so the
@@ -450,3 +626,10 @@ Site Builder's Ask Claude can make the same suggestion.
   parent unit, which the page already says. An eyebrow works best as a short
   label for the page's own message, or not at all (COMMON-MISTAKES 1.1). Kept
   in the reference, pending a decision.
+- **Getting Started: "Questions?" eyebrow.** The closing banner promo has no
+  eyebrow slot, so the reference drops it. The headline already asks the reader
+  to start with their business officer. Confirm the drop, or keep it by
+  rewording the headline.
+- **Getting Started: the business office appears twice.** The first card ("Your
+  unit's business office") and the closing banner send readers to the same
+  place. Either can stand alone. Kept both, pending a decision.
