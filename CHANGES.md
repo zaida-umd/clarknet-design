@@ -50,10 +50,10 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Rich text | Rule above a 22px caps heading, outside the rich-text block; drop `site-rt-h`/`site-md` CSS | House practice | home |
 | Cards | "Quick answers" as light overlay cards, not a second grid of standard cards | House practice | home |
 | Last section | No bottom margin on a dark section that sits on the footer | Defect | every page |
-| Interior pages | Breadcrumb after the hero, links side by side, not in `<li>` | Defect | interior pages |
-| Interior pages | Interior spacing classes, not landing ones | House practice | interior pages |
-| Interior pages | A plain heading, not the landing-only section intro | House practice | getting-started |
-| Interior pages | Text and accordions in an 800px column, on the page's left edge | House practice | getting-started |
+| Section pages | One layout: landing locks and spacing, not an interior hero on landing parts | House practice | section pages |
+| Section pages | Dark stacked hero with no image, not the minimal hero | House practice | getting-started |
+| Breadcrumb | After the hero, links side by side, not in `<li>` | Defect | section pages |
+| Accordion | Heading, intro and accordions as sticky columns, not a section intro over a list | House practice | getting-started |
 | Accordion | Body wrapped in `umd-text-rich-advanced` | Defect | getting-started |
 | Pathway | Standard Maryland pathway with no image → banner promo | Defect | getting-started |
 
@@ -352,8 +352,8 @@ Getting Started ends on a standard pathway with `data-theme="maryland"` and no
 image. A standard pathway with a dark or Maryland theme paints its coloured text
 column only to the height of the text and pads it only on the image side, so
 with no image the red reads as a box with text against its edges. No wrapper
-hides it for Maryland, and the pathway is a landing-page component anyway. A
-banner promo carries the same headline, text and action on any page type.
+hides it for Maryland. A banner promo carries the same headline, text and
+action.
 
 Live:
 ```html
@@ -371,7 +371,7 @@ Live:
 
 Reference:
 ```html
-<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-interior">
+<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
   <umd-element-banner-promo>
     <h2 slot="headline">Your business officer is the best place to start</h2>
     <p slot="text">…</p>
@@ -484,13 +484,53 @@ Reference: `<div><umd-element-brand-chevron-promo …>`
 
 ---
 
-## Interior pages
+## Section pages
 
-Getting Started is an interior page: one topic, read top to bottom. The live
-template builds it from landing-page parts. These changes apply to every page
-built from the interior template.
+Getting Started mixes two layouts: an interior hero (`hero-minimal`) on top of
+landing-page parts and widths. UMD Web Services commits to one. A section page
+like this one is built as a landing page: landing locks, landing spacing and a
+landing hero.
 
-### Breadcrumb after the hero, links side by side
+### Dark stacked hero, no image
+**Label:** House practice · **Rule:** §22, §23
+
+`umd-element-hero-minimal` is the interior-page hero. With no photography, the
+landing equivalent is the stacked hero on the dark theme. Same slots, same
+copy. It locks itself, so the wrapper carries no width class.
+
+Live:
+```html
+<div class="umd-layout-space-vertical-landing">
+  <umd-element-hero-minimal data-theme="dark">…</umd-element-hero-minimal>
+</div>
+```
+
+Reference:
+```html
+<div>
+  <umd-element-hero data-display="stacked" data-theme="dark">…</umd-element-hero>
+</div>
+```
+
+The hero wrapper has no spacing class because the breadcrumb follows it and
+provides its own.
+
+### Sections: 1600px lock, landing spacing
+**Label:** House practice · **Rule:** §10, §12
+
+Live sections use `umd-layout-space-horizontal-normal` (1280px). Content
+sections use the 1600px lock, so every section shares one left edge with the
+header, hero and breadcrumb (see "Width lock follows the component").
+
+Live: `<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">`
+
+Reference: `<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">`
+
+---
+
+## Breadcrumb
+
+### After the hero, links side by side
 **Label:** Defect · **Rule:** §21, `ds-known-issues.json` `breadcrumb-list-items`
 
 Live puts the breadcrumb above the hero, and puts each link in an `<li>`. The
@@ -498,7 +538,7 @@ breadcrumb draws its separators and colours on the assumption that the links
 are siblings, so the `<li>` form renders as one run-on string with the colours
 reversed. Until the design system supports list items, put the links side by
 side and mark the current page with a `<p>`. The breadcrumb follows the hero, in
-its own wrapper with the page's width lock and interior spacing.
+its own wrapper with the page's width lock.
 
 Live:
 ```html
@@ -511,16 +551,12 @@ Live:
     </ol>
   </umd-element-breadcrumb>
 </div>
-<div class="umd-layout-space-vertical-landing">
-  <umd-element-hero-minimal data-theme="dark">…</umd-element-hero-minimal>
-</div>
+<!-- hero follows -->
 ```
 
 Reference:
 ```html
-<div>
-  <umd-element-hero-minimal data-theme="dark">…</umd-element-hero-minimal>
-</div>
+<!-- hero first -->
 <div class="umd-layout-space-horizontal-larger umd-layout-space-vertical-interior">
   <umd-element-breadcrumb>
     <div slot="paths">
@@ -532,29 +568,19 @@ Reference:
 </div>
 ```
 
-The hero wrapper carries no spacing class: the breadcrumb wrapper provides it.
+---
 
-### Interior spacing, not landing spacing
-**Label:** House practice · **Rule:** §21
+## Accordion
 
-Live gives every section `umd-layout-space-vertical-landing` (80px–120px). An
-interior page uses `umd-layout-space-vertical-interior` (56px, 80px from
-1024px), and `umd-layout-space-vertical-interior-child` (32px) under a heading.
+### Heading, intro and accordions as sticky columns
+**Label:** House practice · **Rule:** §20, §32
 
-Live: `<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">`
-
-Reference: `<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-interior">`
-
-The lock moves from 1280px to 1600px so every section shares one left edge with
-the header, hero and breadcrumb (see "Width lock follows the component").
-
-### A plain heading, not the section intro
-**Label:** House practice · **Rule:** §21
-
-The section intro is a landing-page component: centred, all caps, with a red
-rule above. On an interior page it turns a list heading into a banner, and
-centres it over left-aligned content. An interior heading is a 22px bold `h2`
-with its intro sentence as rich text.
+Live sets "Your checklist" as a centred section intro, in its own section, above
+a full-width stack of eight accordions. A heading with intro text over a long
+accordion stack is a sticky-columns layout: the heading and intro stay in view
+on the left while the steps scroll on the right. The accordions are direct
+children of the static column, so they keep their own 8px gap, with no grid
+wrapper.
 
 Live:
 ```html
@@ -574,31 +600,23 @@ Live:
 
 Reference:
 ```html
-<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-interior">
-  <div class="max-w-[800px]">
-    <h2 class="umd-sans-larger-bold text-black mb-md">Your checklist</h2>
-    <div class="umd-text-rich-advanced umd-layout-space-vertical-interior-child">
-      <p>Work through these in order. …</p>
+<section class="umd-layout-space-vertical-landing">
+  <umd-element-sticky-columns class="umd-layout-space-horizontal-larger" data-layout-position="100px">
+    <div slot="sticky-column">
+      <h2 class="umd-sans-largest-uppercase mb-md">Your checklist</h2>
+      <div class="umd-text-rich-advanced">
+        <p>Work through these in order. …</p>
+      </div>
     </div>
-    <umd-element-accordion-item>…</umd-element-accordion-item>
-    …
-  </div>
+    <div slot="static-column">
+      <umd-element-accordion-item>…</umd-element-accordion-item>
+      …
+    </div>
+  </umd-element-sticky-columns>
 </section>
 ```
 
-The heading and its accordions are one section, not two.
-
-### Text in an 800px column on the page's left edge
-**Label:** House practice · **Rule:** §21, §32
-
-Running text and accordion rows read poorly at 1280px or 1600px. The interior
-template caps them at 800px with `max-w-[800px]`, inside the same 1600px lock as
-everything else, so the column starts on the page's left edge, under the
-breadcrumb and the cards. Cards and banners keep the full width.
-
----
-
-## Accordion
+`data-layout-position` is the sticky header's height, so the heading clears it.
 
 ### Wrap the body in rich text
 **Label:** Defect · **Rule:** §18, COMMON-MISTAKES 2.2
