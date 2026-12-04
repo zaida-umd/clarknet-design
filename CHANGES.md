@@ -41,6 +41,7 @@ Rule numbers refer to `page-builder/RULES.md`.
 | All sections | Width lock follows the component (1600px for most) | House practice | every page |
 | All sections | `umd-layout-grid-gap-*`, not `umd-grid-gap-*` | Defect (deprecated) | most pages |
 | Hero | Standard hero, not overlay; drop `data-feature` | House practice / Defect | home, asme |
+| Hero | No eyebrow that names the parent unit | House practice | home, asme |
 | Hero + stats | Stats on a dark band that runs on from the dark hero | House practice | home |
 | Stats | Block stats: no accent line, label in a `<div>`, no dark theme, fill row height; drop `data-four-across` | Defect / House practice | home |
 | Section intro + cards | One section, not two | House practice | home, asme |
@@ -246,6 +247,19 @@ Reference: `<umd-element-hero data-theme="dark">`
 `data-feature="animation"` is not a design system attribute, so it does
 nothing. The hero's own attribute is `data-animation`. Check the animation on
 the page before adding it; the reference leaves it off.
+
+### No eyebrow that names the parent unit
+**Label:** House practice · **Rule:** §13, COMMON-MISTAKES 1.1
+
+The ClarkNet home hero's eyebrow reads "A. James Clark School of Engineering",
+and ASME's reads "Department of Mechanical Engineering". Both name the unit the
+site belongs to, which the header and logo already say, and the hero renders the
+eyebrow as a gold ribbon above the headline, so the repeat is the loudest thing
+in the hero. Leave the eyebrow out unless it labels the page's own message.
+
+Live: `<p slot="eyebrow">A. James Clark School of Engineering</p>` (first child of the hero)
+
+Reference: no `eyebrow` slot.
 
 ---
 
@@ -697,10 +711,6 @@ reference repo doesn't load its script, so they render as plain text here.
 Not template changes. These are for site owners, and are listed here so the
 Site Builder's Ask Claude can make the same suggestion.
 
-- **Home hero eyebrow.** "A. James Clark School of Engineering" names the
-  parent unit, which the page already says. An eyebrow works best as a short
-  label for the page's own message, or not at all (COMMON-MISTAKES 1.1). Kept
-  in the reference, pending a decision.
 - **Getting Started: "Questions?" eyebrow.** The closing banner promo has no
   eyebrow slot, so the reference drops it. The headline already asks the reader
   to start with their business officer. Confirm the drop, or keep it by
@@ -715,9 +725,6 @@ Site Builder's Ask Claude can make the same suggestion.
   resources" through "Outside professional activity" follow the Workday text
   with no heading of their own. A heading such as one naming who the resources
   are for would separate them from Workday. Not added: it would be new copy.
-- **ASME: hero eyebrow.** "Department of Mechanical Engineering" names the
-  parent unit, as the ClarkNet home hero's eyebrow does. Same suggestion, same
-  status: kept, pending a decision.
 - **ASME: one call to join, not four.** The hero ("Join us"), the second card
   ("Join ASME"), the banner ("Join the Announcements GroupMe") and the closing
   chevron promo ("Join ASME on TerpLink") all ask the reader to join something,
