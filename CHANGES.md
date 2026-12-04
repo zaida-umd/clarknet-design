@@ -40,11 +40,11 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Footer | Address lines in `<span>`s | Defect | every page |
 | All sections | Width lock follows the component (1600px for most) | House practice | every page |
 | All sections | `umd-layout-grid-gap-*`, not `umd-grid-gap-*` | Defect (deprecated) | most pages |
-| Hero | Standard hero, not overlay; drop `data-feature` | House practice / Defect | home |
+| Hero | Standard hero, not overlay; drop `data-feature` | House practice / Defect | home, asme |
 | Hero + stats | Stats on a dark band that runs on from the dark hero | House practice | home |
 | Stats | Block stats: no accent line, label in a `<div>`, no dark theme, fill row height; drop `data-four-across` | Defect / House practice | home |
-| Section intro + cards | One section, not two | House practice | home |
-| Pathway | No width lock around it | Defect | home |
+| Section intro + cards | One section, not two | House practice | home, asme |
+| Pathway | No width lock around it | Defect | home, asme |
 | News | Four articles in four columns, not three | House practice | home |
 | Headed sections | One 22px all-caps heading style for labelled grids and About | House practice | home |
 | Rich text | 22px caps heading outside the rich-text block (rule above only where the source has one); drop `site-rt-h`/`site-md` CSS | House practice | home, staff-hiring |
@@ -715,3 +715,11 @@ Site Builder's Ask Claude can make the same suggestion.
   resources" through "Outside professional activity" follow the Workday text
   with no heading of their own. A heading such as one naming who the resources
   are for would separate them from Workday. Not added: it would be new copy.
+- **ASME: hero eyebrow.** "Department of Mechanical Engineering" names the
+  parent unit, as the ClarkNet home hero's eyebrow does. Same suggestion, same
+  status: kept, pending a decision.
+- **ASME: one call to join, not four.** The hero ("Join us"), the second card
+  ("Join ASME"), the banner ("Join the Announcements GroupMe") and the closing
+  chevron promo ("Join ASME on TerpLink") all ask the reader to join something,
+  and the last two are back-to-back promos. Keeping the hero button and one
+  closing promo would make each call stronger. Kept as is, since it is content.
