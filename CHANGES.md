@@ -48,12 +48,13 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Pathway | No width lock around it | Defect | home, asme |
 | News | Four articles in four columns, not three | House practice | home |
 | Headed sections | One 22px all-caps heading style for labelled grids and About | House practice | home |
-| Rich text | 22px caps heading outside the rich-text block (rule above only where the source has one); drop `site-rt-h`/`site-md` CSS | House practice | home, staff-hiring |
+| Rich text | 22px caps heading outside the rich-text block (rule above only where the source has one); drop `site-rt-h`/`site-md` CSS | House practice | home |
 | Rich text | List items hold their text directly, not in a `<div>` | House practice | every page |
 | Cards | "Quick answers" as light overlay cards, not a second grid of standard cards | House practice | home |
 | Last section | No bottom margin on a dark section that sits on the footer | Defect | every page |
 | Section pages | One layout: landing locks and spacing, not an interior hero on landing parts | House practice | section pages |
 | Section pages | Section landing pages: dark stacked hero with no image, not the minimal hero | House practice | getting-started |
+| Reference pages | Minimal hero, then one 800px interior column; heading and text above each accordion stack | House practice | staff-hiring |
 | Breadcrumb | After the hero, links side by side, not in `<li>` | Defect | section pages |
 | Breadcrumb | No unlinked middle crumb: it gets no separator | Defect | staff-hiring |
 | Accordion | Heading, intro and accordions as sticky columns, not a section intro over a list | House practice | getting-started |
@@ -491,8 +492,7 @@ Reference:
 ```
 
 The rule (`<hr class="umd-text-divider" />`) goes only where the live page has
-a divider. Staff & Hiring's "Workday" block has none, so it starts with the
-heading.
+a divider.
 
 ### List items hold their text directly
 **Label:** House practice · **Rule:** §18
@@ -548,9 +548,9 @@ Getting Started mixes two layouts: an interior hero (`hero-minimal`) on top of
 landing-page parts and widths. UMD Web Services commits to one. Getting Started
 is a section landing page, so it is built as a landing page: landing locks,
 landing spacing and a landing hero. Staff & Hiring is a reference page (policies
-and templates), so it keeps the minimal hero.
+and templates), so it is built as an interior page instead (see Reference pages).
 
-### Dark stacked hero, no image
+### Dark stacked hero, no image (section landing pages)
 **Label:** House practice · **Rule:** §22, §23
 
 `umd-element-hero-minimal` is the interior-page hero. With no photography, the
@@ -584,6 +584,64 @@ header, hero and breadcrumb (see "Width lock follows the component").
 Live: `<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">`
 
 Reference: `<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">`
+
+---
+
+## Reference pages
+
+### Minimal hero, one interior column
+**Label:** House practice · **Rule:** §21
+
+Staff & Hiring is a page of policies and templates, not a landing page. It keeps
+the minimal hero, with the section name as its eyebrow, and everything under the
+breadcrumb is one interior column: 800px wide inside the page's 1600px lock, so
+it starts on the breadcrumb's left edge, with interior spacing between
+sections. Sticky columns are a landing-page component, so a heading and intro
+over accordions are stacked instead: heading, a sentence of rich text, then the
+accordions.
+
+Live:
+```html
+<div class="umd-layout-space-vertical-landing">
+  <umd-element-hero-minimal data-theme="dark">
+    <p slot="eyebrow">People &amp; HR</p>
+    <h1 slot="headline">Staff &amp; Hiring</h1>
+    …
+  </umd-element-hero-minimal>
+</div>
+<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">
+  <umd-element-section-intro include-separator="">
+    <h2 slot="headline">Personnel policies at a glance</h2>
+    <p slot="text">The university policies people ask about most often.</p>
+  </umd-element-section-intro>
+</section>
+<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">
+  <div><umd-element-accordion-item …>…</umd-element-accordion-item> …</div>
+</section>
+```
+
+Reference:
+```html
+<div>
+  <umd-element-hero-minimal data-theme="dark">…</umd-element-hero-minimal>
+</div>
+<!-- breadcrumb -->
+<div class="umd-layout-space-horizontal-larger">
+  <div class="max-w-[800px]">
+    <section class="umd-layout-space-vertical-interior">
+      <h2 class="umd-sans-larger-bold text-black mb-md">Personnel policies at a glance</h2>
+      <div class="umd-text-rich-advanced umd-layout-space-vertical-interior-child">
+        <p>The university policies people ask about most often.</p>
+      </div>
+      <umd-element-accordion-item>…</umd-element-accordion-item>
+      …
+    </section>
+  </div>
+</div>
+```
+
+The section intro is landing-only and centred; on an interior page the heading
+is a plain 22px bold `h2`, in sentence case.
 
 ---
 
@@ -640,7 +698,7 @@ HR landing page would let it come back as a link (see Content suggestions).
 
 ## Accordion
 
-### Heading, intro and accordions as sticky columns
+### Heading, intro and accordions as sticky columns (landing pages)
 **Label:** House practice · **Rule:** §20, §32
 
 Live sets "Your checklist" as a centred section intro, in its own section, above
@@ -691,14 +749,14 @@ Reference:
 
 Staff & Hiring follows its "Workday" text with six accordions that have no
 heading or intro of their own. With nothing to stick, sticky columns don't
-apply (§20). The accordions go in the same section and the same 992px column
-as the rich text above them, so the text and the list read as one block.
+apply (§20). The accordions go in the same section and the same column as the
+rich text above them, so the text and the list read as one block.
 
-Reference:
+Reference (inside the interior column, see Reference pages):
 ```html
-<section class="umd-layout-space-horizontal-small umd-layout-space-vertical-landing">
-  <h2 class="umd-sans-larger-bold text-black mb-md" style="text-transform: uppercase;">Workday</h2>
-  <div class="umd-text-rich-advanced umd-layout-space-vertical-landing-child">…</div>
+<section class="umd-layout-space-vertical-interior">
+  <h2 class="umd-sans-larger-bold text-black mb-md">Workday</h2>
+  <div class="umd-text-rich-advanced umd-layout-space-vertical-interior-child">…</div>
   <umd-element-accordion-item data-visual-open="true">…</umd-element-accordion-item>
   …
 </section>
