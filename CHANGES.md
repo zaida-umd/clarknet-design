@@ -41,7 +41,7 @@ Rule numbers refer to `page-builder/RULES.md`.
 | All sections | Width lock follows the component (1600px for most) | House practice | every page |
 | All sections | `umd-layout-grid-gap-*`, not `umd-grid-gap-*` | Defect (deprecated) | most pages |
 | Hero | Standard hero, not overlay; drop `data-feature` | House practice / Defect | home, asme |
-| Hero | No eyebrow that names the parent unit | House practice | home, asme |
+| Hero | Unit name as a bold caps line under the headline, not a gold eyebrow | House practice | every page |
 | Hero + stats | Stats on a dark band that runs on from the dark hero | House practice | home |
 | Stats | Block stats: no accent line, label in a `<div>`, no dark theme, fill row height; drop `data-four-across` | Defect / House practice | home |
 | Section intro + cards | One section, not two | House practice | home, asme |
@@ -248,18 +248,42 @@ Reference: `<umd-element-hero data-theme="dark">`
 nothing. The hero's own attribute is `data-animation`. Check the animation on
 the page before adding it; the reference leaves it off.
 
-### No eyebrow that names the parent unit
+### The unit name as a bold caps line, not an eyebrow
 **Label:** House practice · **Rule:** §13, COMMON-MISTAKES 1.1
 
-The ClarkNet home hero's eyebrow reads "A. James Clark School of Engineering",
-and ASME's reads "Department of Mechanical Engineering". Both name the unit the
-site belongs to, which the header and logo already say, and the hero renders the
-eyebrow as a gold ribbon above the headline, so the repeat is the loudest thing
-in the hero. Leave the eyebrow out unless it labels the page's own message.
+Live puts the unit or section name in the hero's eyebrow: "A. James Clark School
+of Engineering" on the ClarkNet home, "Department of Mechanical Engineering" on
+ASME, "People & HR" on the section pages. The hero renders an eyebrow as a gold
+ribbon above the headline, so a label that only restates where the reader is
+becomes the loudest thing in the hero. The reference keeps the name but moves it
+under the headline, as the first line of the hero text, in bold capitals, as
+strategicplan.umd.edu does.
 
-Live: `<p slot="eyebrow">A. James Clark School of Engineering</p>` (first child of the hero)
+Live:
+```html
+<umd-element-hero …>
+  <p slot="eyebrow">People &amp; HR</p>
+  <h1 slot="headline">Staff &amp; Hiring</h1>
+  <div slot="text"><p>Templates and policies for …</p></div>
+</umd-element-hero>
+```
 
-Reference: no `eyebrow` slot.
+Reference:
+```html
+<umd-element-hero …>
+  <h1 slot="headline">Staff &amp; Hiring</h1>
+  <div slot="text">
+    <p><strong style="text-transform: uppercase;">People &amp; HR</strong></p>
+    <p>Templates and policies for …</p>
+  </div>
+</umd-element-hero>
+```
+
+The name keeps its normal case in the markup and is capitalised by CSS, so
+screen readers don't spell it out. The style is inline because the hero copies
+its `text` slot into its shadow root, where a page class can't reach it. For the
+Site Builder, this means the eyebrow field renders here instead of in
+`slot="eyebrow"`.
 
 ---
 
