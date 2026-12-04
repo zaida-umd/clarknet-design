@@ -41,7 +41,7 @@ Rule numbers refer to `page-builder/RULES.md`.
 | All sections | Width lock follows the component (1600px for most) | House practice | every page |
 | All sections | `umd-layout-grid-gap-*`, not `umd-grid-gap-*` | Defect (deprecated) | most pages |
 | Hero | Standard hero, not overlay; drop `data-feature` | House practice / Defect | home, asme |
-| Hero | Unit name as a bold caps line under the headline, not a gold eyebrow | House practice | every page |
+| Hero | Home pages: parent-unit name as a bold caps line under the headline, not a gold eyebrow | House practice | home, asme |
 | Hero + stats | Stats on a dark band that runs on from the dark hero | House practice | home |
 | Stats | Block stats: no accent line, label in a `<div>`, no dark theme, fill row height; drop `data-four-across` | Defect / House practice | home |
 | Section intro + cards | One section, not two | House practice | home, asme |
@@ -53,7 +53,7 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Cards | "Quick answers" as light overlay cards, not a second grid of standard cards | House practice | home |
 | Last section | No bottom margin on a dark section that sits on the footer | Defect | every page |
 | Section pages | One layout: landing locks and spacing, not an interior hero on landing parts | House practice | section pages |
-| Section pages | Dark stacked hero with no image, not the minimal hero | House practice | getting-started |
+| Section pages | Section landing pages: dark stacked hero with no image, not the minimal hero | House practice | getting-started |
 | Breadcrumb | After the hero, links side by side, not in `<li>` | Defect | section pages |
 | Breadcrumb | No unlinked middle crumb: it gets no separator | Defect | staff-hiring |
 | Accordion | Heading, intro and accordions as sticky columns, not a section intro over a list | House practice | getting-started |
@@ -248,12 +248,12 @@ Reference: `<umd-element-hero data-theme="dark">`
 nothing. The hero's own attribute is `data-animation`. Check the animation on
 the page before adding it; the reference leaves it off.
 
-### The unit name as a bold caps line, not an eyebrow
+### Home pages: the unit name as a bold caps line, not an eyebrow
 **Label:** House practice · **Rule:** §13, COMMON-MISTAKES 1.1
 
-Live puts the unit or section name in the hero's eyebrow: "A. James Clark School
-of Engineering" on the ClarkNet home, "Department of Mechanical Engineering" on
-ASME, "People & HR" on the section pages. The hero renders an eyebrow as a gold
+On the home pages, live puts the parent unit's name in the hero's eyebrow:
+"A. James Clark School of Engineering" on ClarkNet, "Department of Mechanical
+Engineering" on ASME. The hero renders an eyebrow as a gold
 ribbon above the headline, so a label that only restates where the reader is
 becomes the loudest thing in the hero. The reference keeps the name but moves it
 under the headline, as the first line of the hero text, in bold capitals, as
@@ -262,22 +262,25 @@ strategicplan.umd.edu does.
 Live:
 ```html
 <umd-element-hero …>
-  <p slot="eyebrow">People &amp; HR</p>
-  <h1 slot="headline">Staff &amp; Hiring</h1>
-  <div slot="text"><p>Templates and policies for …</p></div>
+  <p slot="eyebrow">A. James Clark School of Engineering</p>
+  <h1 slot="headline">Everything Clark School faculty and staff need, in one place</h1>
+  <div slot="text"><p>Forms, policies, systems, rooms …</p></div>
 </umd-element-hero>
 ```
 
 Reference:
 ```html
 <umd-element-hero …>
-  <h1 slot="headline">Staff &amp; Hiring</h1>
+  <h1 slot="headline">Everything Clark School faculty and staff need, in one place</h1>
   <div slot="text">
-    <p><strong style="text-transform: uppercase;">People &amp; HR</strong></p>
-    <p>Templates and policies for …</p>
+    <p><strong style="text-transform: uppercase;">A. James Clark School of Engineering</strong></p>
+    <p>Forms, policies, systems, rooms …</p>
   </div>
 </umd-element-hero>
 ```
+
+This is for home pages only. On a section page the eyebrow names the section
+("People & HR") and stays an eyebrow.
 
 The name keeps its normal case in the markup and is capitalised by CSS, so
 screen readers don't spell it out. The style is inline because the hero copies
@@ -542,9 +545,10 @@ Reference: `<div><umd-element-brand-chevron-promo …>`
 ## Section pages
 
 Getting Started mixes two layouts: an interior hero (`hero-minimal`) on top of
-landing-page parts and widths. UMD Web Services commits to one. A section page
-like this one is built as a landing page: landing locks, landing spacing and a
-landing hero.
+landing-page parts and widths. UMD Web Services commits to one. Getting Started
+is a section landing page, so it is built as a landing page: landing locks,
+landing spacing and a landing hero. Staff & Hiring is a reference page (policies
+and templates), so it keeps the minimal hero.
 
 ### Dark stacked hero, no image
 **Label:** House practice · **Rule:** §22, §23
