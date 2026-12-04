@@ -47,14 +47,18 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Pathway | No width lock around it | Defect | home |
 | News | Four articles in four columns, not three | House practice | home |
 | Headed sections | One 22px all-caps heading style for labelled grids and About | House practice | home |
-| Rich text | Rule above a 22px caps heading, outside the rich-text block; drop `site-rt-h`/`site-md` CSS | House practice | home |
+| Rich text | 22px caps heading outside the rich-text block (rule above only where the source has one); drop `site-rt-h`/`site-md` CSS | House practice | home, staff-hiring |
+| Rich text | List items hold their text directly, not in a `<div>` | House practice | every page |
 | Cards | "Quick answers" as light overlay cards, not a second grid of standard cards | House practice | home |
 | Last section | No bottom margin on a dark section that sits on the footer | Defect | every page |
 | Section pages | One layout: landing locks and spacing, not an interior hero on landing parts | House practice | section pages |
 | Section pages | Dark stacked hero with no image, not the minimal hero | House practice | getting-started |
 | Breadcrumb | After the hero, links side by side, not in `<li>` | Defect | section pages |
+| Breadcrumb | No unlinked middle crumb: it gets no separator | Defect | staff-hiring |
 | Accordion | Heading, intro and accordions as sticky columns, not a section intro over a list | House practice | getting-started |
-| Accordion | Body wrapped in `umd-text-rich-advanced` | Defect | getting-started |
+| Accordion | Body wrapped in `umd-text-rich-advanced` | Defect | getting-started, staff-hiring |
+| Accordion | A stack with no heading of its own joins the rich-text column above it | House practice | staff-hiring |
+| Accordion | Sub-headings as `<h3 class="umd-sans-large">`, not `site-rt-h` + `umd-sans-extralarge` | House practice | staff-hiring |
 | Pathway | Standard Maryland pathway with no image → banner promo | Defect | getting-started |
 
 ---
@@ -427,7 +431,7 @@ for four, three for three or six.
 
 ## Rich text
 
-### Rule and a 22px caps heading, above the rich-text block
+### A 22px caps heading, above the rich-text block
 **Label:** House practice · **Rule:** §18, §40, LAYOUT-PATTERNS "Horizontal Rules"
 
 A closing "about" block takes a quieter label than a section heading: a rule,
@@ -445,7 +449,20 @@ Reference:
 </section>
 ```
 
-List items hold their text directly, not in a `<div>`.
+The rule (`<hr class="umd-text-divider" />`) goes only where the live page has
+a divider. Staff & Hiring's "Workday" block has none, so it starts with the
+heading.
+
+### List items hold their text directly
+**Label:** House practice · **Rule:** §18
+
+The live renderer wraps every list item's content in a `<div>`. Rich text styles
+`li` content directly; the extra `<div>` adds nothing and makes each item a
+block box, so inline content after a link can wrap unexpectedly.
+
+Live: `<li><div><a href="…">Log in to Workday</a></div></li>`
+
+Reference: `<li><a href="…">Log in to Workday</a></li>`
 
 ---
 
@@ -568,6 +585,15 @@ Reference:
 </div>
 ```
 
+### No unlinked middle crumb
+**Label:** Defect · **Rule:** §21
+
+Staff & Hiring's live breadcrumb shows "People & HR" as plain text, because
+the section has no page of its own. The breadcrumb draws a separator only after
+a link, so the plain crumb runs into the next one ("People & HRStaff &
+Hiring"). The reference leaves it out: Home / Staff & Hiring. A People &
+HR landing page would let it come back as a link (see Content suggestions).
+
 ---
 
 ## Accordion
@@ -618,6 +644,37 @@ Reference:
 
 `data-layout-position` is the sticky header's height, so the heading clears it.
 
+### A stack with no heading joins the column above
+**Label:** House practice · **Rule:** §18, §32
+
+Staff & Hiring follows its "Workday" text with six accordions that have no
+heading or intro of their own. With nothing to stick, sticky columns don't
+apply (§20). The accordions go in the same section and the same 992px column
+as the rich text above them, so the text and the list read as one block.
+
+Reference:
+```html
+<section class="umd-layout-space-horizontal-small umd-layout-space-vertical-landing">
+  <h2 class="umd-sans-larger-bold text-black mb-md" style="text-transform: uppercase;">Workday</h2>
+  <div class="umd-text-rich-advanced umd-layout-space-vertical-landing-child">…</div>
+  <umd-element-accordion-item data-visual-open="true">…</umd-element-accordion-item>
+  …
+</section>
+```
+
+### Sub-headings inside an accordion
+**Label:** House practice · **Rule:** §18
+
+Live sets sub-headings inside an accordion body as
+`<div class="site-rt-h"><h3 class="umd-sans-extralarge">`: a 32px heading inside
+an 18px body. A plain `<h3>` inside rich text renders at body size and weight,
+so it disappears. `umd-sans-large` gives an 18px bold label that separates the
+groups without outshouting the accordion's own headline.
+
+Live: `<div class="site-rt-h"><h3 class="umd-sans-extralarge">Assistantship resources</h3></div>`
+
+Reference: `<h3 class="umd-sans-large">Assistantship resources</h3>`
+
 ### Wrap the body in rich text
 **Label:** Defect · **Rule:** §18, COMMON-MISTAKES 2.2
 
@@ -651,3 +708,10 @@ Site Builder's Ask Claude can make the same suggestion.
 - **Getting Started: the business office appears twice.** The first card ("Your
   unit's business office") and the closing banner send readers to the same
   place. Either can stand alone. Kept both, pending a decision.
+- **Staff & Hiring: a People & HR landing page.** The section has no page of
+  its own, so its breadcrumb crumb can't link anywhere and is dropped. A short
+  section landing page would give the header link and the breadcrumb a target.
+- **Staff & Hiring: a heading for the six accordions.** "General personnel
+  resources" through "Outside professional activity" follow the Workday text
+  with no heading of their own. A heading such as one naming who the resources
+  are for would separate them from Workday. Not added: it would be new copy.
