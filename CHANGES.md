@@ -54,7 +54,7 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Last section | No bottom margin on a dark section that sits on the footer | Defect | every page |
 | Section pages | One layout: landing locks and spacing, not an interior hero on landing parts | House practice | section pages |
 | Section pages | Section landing pages: dark stacked hero with no image, not the minimal hero | House practice | getting-started |
-| Reference pages | Minimal hero, then one 800px interior column; heading and text above each accordion stack | House practice | staff-hiring |
+| Reference pages | Minimal hero, then one centred 992px column; heading and text above each accordion stack | House practice | staff-hiring |
 | Breadcrumb | After the hero, links side by side, not in `<li>` | Defect | section pages |
 | Breadcrumb | No unlinked middle crumb: it gets no separator | Defect | staff-hiring |
 | Accordion | Heading, intro and accordions as sticky columns, not a section intro over a list | House practice | getting-started |
@@ -594,9 +594,9 @@ Reference: `<section class="umd-layout-space-horizontal-larger umd-layout-space-
 
 Staff & Hiring is a page of policies and templates, not a landing page. It keeps
 the minimal hero, with the section name as its eyebrow, and everything under the
-breadcrumb is one interior column: 800px wide inside the page's 1600px lock, so
-it starts on the breadcrumb's left edge, with interior spacing between
-sections. Sticky columns are a landing-page component, so a heading and intro
+breadcrumb is one reading column, centred on the page in the 992px rich-text
+lock, with interior spacing between sections. A column pinned to the left of a
+wide lock leaves the right half of the page empty. Sticky columns are a landing-page component, so a heading and intro
 over accordions are stacked instead: heading, a sentence of rich text, then the
 accordions.
 
@@ -626,8 +626,8 @@ Reference:
   <umd-element-hero-minimal data-theme="dark">…</umd-element-hero-minimal>
 </div>
 <!-- breadcrumb -->
-<div class="umd-layout-space-horizontal-larger">
-  <div class="max-w-[800px]">
+<div class="umd-layout-space-horizontal-small">
+  <div>
     <section class="umd-layout-space-vertical-interior">
       <h2 class="umd-sans-larger-bold text-black mb-md">Personnel policies at a glance</h2>
       <div class="umd-text-rich-advanced umd-layout-space-vertical-interior-child">
