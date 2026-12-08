@@ -47,7 +47,7 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Section intro + cards | One section, not two | House practice | home, asme, research, departments |
 | Pathway | No width lock around it | Defect | home, asme |
 | News | Four articles in four columns, not three | House practice | home |
-| Headed sections | One 22px all-caps heading style for labelled grids and About | House practice | home, departments, senate |
+| Headed sections | One 22px all-caps heading style for labelled grids and About | House practice | home, departments |
 | Rich text | 22px caps heading outside the rich-text block (rule above only where the source has one); drop `site-rt-h`/`site-md` CSS | House practice | home |
 | Rich text | A heading and one pointer sentence as a dark banner promo with a button | House practice | departments |
 | Rich text | List items hold their text directly, not in a `<div>` | House practice | every page |
@@ -56,7 +56,7 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Cards | Research institutes as light overlay cards | House practice | departments |
 | Cards | A standard card's action is a secondary CTA, not outline | House practice | research |
 | Cards | A second card grid on the page as light overlay cards, for variety | House practice | research |
-| People | Leadership as block person cards in the bordered person grid, not a gap grid | House practice | senate |
+| People | Leadership as block person cards in the bordered person grid under a section intro wide, not a gap grid under a bare heading | House practice | senate |
 | People | Tabular person rows with no grid wrapper: they space and divide themselves | Defect | senate |
 | People | A people list with a heading as sticky columns | House practice | senate |
 | Last section | No bottom margin on a dark section that sits on the footer | Defect | every page |
@@ -618,7 +618,10 @@ block at the top of the page. The thumbnail carousel is light. Its headline and
 text move to a section intro above it, and the cards become transparent
 standard cards, the slide the thumbnail carousel takes. The departments have no
 images, so there is no `data-thumbnail` and no thumbnail strip; the arrows page
-through them, four at a time at desktop width.
+through them, four at a time at desktop width. The intro has no red separator:
+the section follows the breadcrumb closely, and the line is for sections that
+anchor a bigger block. `umd-layout-space-vertical-landing-child` on the intro
+gives the 48px gap to the carousel (RULES.md §12).
 
 Live:
 ```html
@@ -637,8 +640,8 @@ Live:
 Reference:
 ```html
 <section class="umd-layout-space-vertical-landing">
-  <div class="umd-layout-space-horizontal-larger umd-layout-space-vertical-headline-large">
-    <umd-element-section-intro include-separator="">
+  <div class="umd-layout-space-horizontal-larger">
+    <umd-element-section-intro class="umd-layout-space-vertical-landing-child">
       <h2 slot="headline">Engineering departments</h2>
       <p slot="text">…</p>
     </umd-element-section-intro>
@@ -714,7 +717,9 @@ repeated block.
 The Senate's three leaders are block `umd-element-person` cards in a gap grid,
 under a bare 40px heading. A person grid is the bordered cell grid, and every
 card carries `umd-shell-person-grid-helper`, which sets its cell padding. The
-heading is the 22px caps label (see Headed sections).
+heading is a section intro wide, the full-width header for a grid. Its 48px gap
+to the grid comes from `umd-layout-space-vertical-landing-child` on a wrapper,
+not on the component (RULES.md §12).
 
 Live:
 ```html
@@ -730,7 +735,9 @@ Live:
 Reference:
 ```html
 <section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
-  <h2 class="umd-sans-larger-bold text-black mb-md" style="text-transform: uppercase;">Senate leadership</h2>
+  <div class="umd-layout-space-vertical-landing-child">
+    <umd-element-section-intro-wide><h2 slot="headline">Senate leadership</h2></umd-element-section-intro-wide>
+  </div>
   <div class="umd-layout-grid-border-three">
     <umd-element-person class="umd-shell-person-grid-helper"><p slot="name">Alejandra Mercado</p><p slot="job-title">Senate Chair</p></umd-element-person>
     …

@@ -1272,11 +1272,14 @@
 
     <!-- LEADERSHIP — Section type: People grid. Three leaders as block
          person cards in the bordered person grid, with the helper class on
-         every card for its padding (LAYOUT-PATTERNS "Border Grid"). Live uses
-         a gap grid under a bare 40px heading. No portraits, so each card shows
+         every card for its padding (LAYOUT-PATTERNS "Border Grid"), under a
+         section intro wide; its spacing class goes on a wrapper (RULES.md §12).
+         Live uses a gap grid under a bare 40px heading. No portraits, so each card shows
          the component's stock silhouette (see Content suggestions). -->
     <section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
-      <h2 class="umd-sans-larger-bold text-black mb-md" style="text-transform: uppercase;">Senate leadership</h2>
+      <div class="umd-layout-space-vertical-landing-child">
+        <umd-element-section-intro-wide><h2 slot="headline">Senate leadership</h2></umd-element-section-intro-wide>
+      </div>
       <div class="umd-layout-grid-border-three">
         <umd-element-person class="umd-shell-person-grid-helper"><p slot="name">Alejandra Mercado</p><p slot="job-title">Senate Chair</p></umd-element-person>
         <umd-element-person class="umd-shell-person-grid-helper"><p slot="name">Beatrice Kondo</p><p slot="job-title">Senate Chair Elect</p></umd-element-person>
