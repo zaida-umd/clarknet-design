@@ -1325,20 +1325,23 @@
       <div class="umd-text-rich-advanced"><p>More shared instruments across campus: the <a href="https://research.umd.edu/capabilities/core-facilities" target="_blank" rel="noopener">UMD core facilities directory<svg aria-hidden="true" focusable="false" viewBox="0 0 10.42 10.67" style="display:inline-block;width:0.6em;height:0.6em;margin-left:0.3em;vertical-align:0.05em;fill:currentColor"><path d="M6.67,2.28H1.28S3.63,0,3.63,0h4.49s2.29,0,2.29,0h0s0,2.28,0,2.28h0v4.49s-2.29,2.35-2.29,2.35V3.95S1.55,10.67,1.55,10.67l-1.55-1.55L6.67,2.28Z" /></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap"> (opens in a new tab)</span></a>.</p></div>
     </section>
 
-    <!-- ADR PATHWAY — Section type: Pathway. CHANGES.md "Pathway".
-         A standard dark pathway with no image paints its dark column only to
-         the height of its text (design system bug). On a dark full-width band
-         the column's edge disappears. The band is dark and last, so it sits
-         on the footer with no bottom margin; it has its own padding. -->
+    <!-- ADR PROMO — Section type: Pathway, as a section intro on a dark band.
+         CHANGES.md "Pathway". Live's standard dark pathway with no image
+         paints its dark column only to the height of its text (design system
+         bug). A dark section intro carries the headline, text and action on
+         a black full-width band. The section intro has no eyebrow slot, so
+         "Associate Dean for Research" is dropped (Content suggestions). Dark
+         and last, so no bottom margin: the band's own padding sits on the footer. -->
     <section class="umd-layout-background-full-dark">
-      <umd-element-pathway data-theme="dark">
-        <span slot="eyebrow">Associate Dean for Research</span>
-        <h2 slot="headline">Get help building a stronger proposal</h2>
-        <p slot="text">The ENGR ADR team helps faculty pursue funding, from ideation and team formation to writing, budgets and submission. Meet the team and see what they can do for you.</p>
-        <div slot="actions">
-          <umd-element-call-to-action data-display="primary" data-theme="dark"><a href="https://clarknet.cool.umd.edu/research-development">Research development</a></umd-element-call-to-action>
-        </div>
-      </umd-element-pathway>
+      <div class="umd-layout-space-horizontal-larger">
+        <umd-element-section-intro data-theme="dark" include-separator="">
+          <h2 slot="headline">Get help building a stronger proposal</h2>
+          <p slot="text">The ENGR ADR team helps faculty pursue funding, from ideation and team formation to writing, budgets and submission. Meet the team and see what they can do for you.</p>
+          <div slot="actions">
+            <umd-element-call-to-action data-display="primary" data-theme="dark"><a href="https://clarknet.cool.umd.edu/research-development">Research development</a></umd-element-call-to-action>
+          </div>
+        </umd-element-section-intro>
+      </div>
     </section>
   </main>
 

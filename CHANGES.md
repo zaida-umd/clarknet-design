@@ -69,7 +69,7 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Accordion | Outside sticky columns, a landing-page accordion stack takes the 992px lock, centred | House practice | research, senate |
 | Accordion | Sub-headings as `<h3 class="umd-sans-large">`, not `site-rt-h` + `umd-sans-extralarge` | House practice | staff-hiring, senate |
 | Pathway | Standard Maryland pathway with no image → banner promo | Defect | getting-started |
-| Pathway | Standard dark pathway with no image → on a dark full-width band | Defect | research |
+| Pathway | Standard dark pathway with no image → dark section intro on a dark full-width band | Defect | research |
 
 ---
 
@@ -440,25 +440,19 @@ The banner promo has no eyebrow slot, so "Questions?" is dropped (see Content
 suggestions). The default gold banner needs a primary CTA, not the outline-dark
 one the red pathway used.
 
-### A dark pathway with no image: put it on a dark band
-**Label:** Defect · **Rule:** §5, §24, `ds-known-issues.json` `pathway-standard-theme`
+### A dark pathway with no image: a dark section intro on a dark band
+**Label:** Defect · **Rule:** §5, `ds-known-issues.json` `pathway-standard-theme`
 
 Research Administration ends on a standard pathway with `data-theme="dark"` and
-no image, with the same unfilled, unpadded column as the Maryland one. On a
-black full-width band the column's edge disappears into the band, and the
-pathway reads as intended. The band has its own top and bottom padding. As the
-last section it sits on the black footer with no margin between them.
+no image, with the same unfilled, unpadded column as the Maryland one. With no
+image, the pathway is a headline, text and an action, which is what a section
+intro holds. On the dark theme, on a black full-width band, it closes the page
+the way the pathway was meant to. The band has its own top and bottom padding,
+and as the last section it sits on the black footer with no margin between.
 
 Live:
 ```html
 <section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">
-  <umd-element-pathway data-theme="dark">…</umd-element-pathway>
-</section>
-```
-
-Reference:
-```html
-<section class="umd-layout-background-full-dark">
   <umd-element-pathway data-theme="dark">
     <span slot="eyebrow">Associate Dean for Research</span>
     <h2 slot="headline">Get help building a stronger proposal</h2>
@@ -467,6 +461,24 @@ Reference:
   </umd-element-pathway>
 </section>
 ```
+
+Reference:
+```html
+<section class="umd-layout-background-full-dark">
+  <div class="umd-layout-space-horizontal-larger">
+    <umd-element-section-intro data-theme="dark" include-separator="">
+      <h2 slot="headline">Get help building a stronger proposal</h2>
+      <p slot="text">…</p>
+      <div slot="actions">
+        <umd-element-call-to-action data-display="primary" data-theme="dark">…</umd-element-call-to-action>
+      </div>
+    </umd-element-section-intro>
+  </div>
+</section>
+```
+
+The section intro has no eyebrow slot, so "Associate Dean for Research" is
+dropped (see Content suggestions).
 
 ---
 
@@ -1059,3 +1071,7 @@ Site Builder's Ask Claude can make the same suggestion.
 - **Engineering Senate: leadership portraits.** With photos of the chair, chair
   elect and past chair, leadership could take block person cards in a bordered
   grid, setting it apart from the lists below.
+- **Research Administration: the "Associate Dean for Research" eyebrow.** The
+  closing section intro has no eyebrow slot, so the reference drops it. The text
+  already names the ENGR ADR team. Confirm the drop, or work the name into the
+  headline.
