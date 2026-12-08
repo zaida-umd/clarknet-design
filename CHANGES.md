@@ -52,6 +52,8 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Rich text | List items hold their text directly, not in a `<div>` | House practice | every page |
 | Cards | "Quick answers" as light overlay cards, not a second grid of standard cards | House practice | home |
 | Cards | A directory of units in a grid, not a card carousel | House practice | departments |
+| Cards | A standard card's action is a secondary CTA, not outline | House practice | research |
+| Cards | A second card grid on the page as light overlay cards, for variety | House practice | research |
 | People | No portraits: tabular rows, not block person cards (which draw a stock silhouette) | Defect | senate |
 | People | A people list with a heading as sticky columns | House practice | senate |
 | Last section | No bottom margin on a dark section that sits on the footer | Defect | every page |
@@ -64,10 +66,10 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Accordion | Heading, intro and accordions as sticky columns, not a section intro over a list | House practice | getting-started, research |
 | Accordion | Body wrapped in `umd-text-rich-advanced` | Defect | every page with accordions |
 | Accordion | A stack with no heading of its own joins the rich-text column above it (reference pages) | House practice | staff-hiring |
-| Accordion | A stack with no heading of its own on a landing page takes the page's 1600px lock | House practice | research, senate |
+| Accordion | Outside sticky columns, a landing-page accordion stack takes the 992px lock, centred | House practice | research, senate |
 | Accordion | Sub-headings as `<h3 class="umd-sans-large">`, not `site-rt-h` + `umd-sans-extralarge` | House practice | staff-hiring, senate |
 | Pathway | Standard Maryland pathway with no image → banner promo | Defect | getting-started |
-| Pathway | Standard dark pathway with no image, last on the page → brand chevron promo | Defect | research |
+| Pathway | Standard dark pathway with no image → on a dark full-width band | Defect | research |
 
 ---
 
@@ -438,18 +440,25 @@ The banner promo has no eyebrow slot, so "Questions?" is dropped (see Content
 suggestions). The default gold banner needs a primary CTA, not the outline-dark
 one the red pathway used.
 
-### A dark pathway with no image, last on the page: use the brand chevron promo
-**Label:** Defect · **Rule:** §5, `ds-known-issues.json` `pathway-standard-theme`
+### A dark pathway with no image: put it on a dark band
+**Label:** Defect · **Rule:** §5, §24, `ds-known-issues.json` `pathway-standard-theme`
 
 Research Administration ends on a standard pathway with `data-theme="dark"` and
-no image, with the same unfilled, unpadded column as the Maryland one. As the
-last section it sits on the black footer, which is what the brand chevron promo
-is for: eyebrow, headline, text and action carry over unchanged, and it goes in
-a bare `<div>` with no bottom margin (see "Last section before the footer").
+no image, with the same unfilled, unpadded column as the Maryland one. On a
+black full-width band the column's edge disappears into the band, and the
+pathway reads as intended. The band has its own top and bottom padding. As the
+last section it sits on the black footer with no margin between them.
 
 Live:
 ```html
 <section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">
+  <umd-element-pathway data-theme="dark">…</umd-element-pathway>
+</section>
+```
+
+Reference:
+```html
+<section class="umd-layout-background-full-dark">
   <umd-element-pathway data-theme="dark">
     <span slot="eyebrow">Associate Dean for Research</span>
     <h2 slot="headline">Get help building a stronger proposal</h2>
@@ -458,21 +467,6 @@ Live:
   </umd-element-pathway>
 </section>
 ```
-
-Reference:
-```html
-<div>
-  <umd-element-brand-chevron-promo data-animation="false">
-    <p slot="eyebrow">Associate Dean for Research</p>
-    <h2 slot="headline">Get help building a stronger proposal</h2>
-    <div slot="text"><p>…</p></div>
-    <div slot="actions">…</div>
-  </umd-element-brand-chevron-promo>
-</div>
-```
-
-Not last on the page, a dark pathway with no image takes the banner promo on its
-dark theme instead.
 
 ---
 
@@ -607,6 +601,37 @@ Reference:
 
 A card carousel suits a set people browse, such as news or stories, and not a set
 they look things up in.
+
+### A standard card's action is a secondary CTA
+**Label:** House practice · **Rule:** §16 for overlay cards; not yet written for standard cards
+
+Live gives standard cards an outline CTA ("View open requests", "Getting
+started", "Rates", "Request services"). UMD Web Services uses the secondary CTA
+in cards: an arrow link that sits under the text without competing with the
+headline link.
+
+Live: `<umd-element-call-to-action data-display="outline"><a …>View open requests</a></umd-element-call-to-action>`
+
+Reference: `<umd-element-call-to-action data-display="secondary"><a …>View open requests</a></umd-element-call-to-action>`
+
+### A second card grid as light overlay cards
+**Label:** House practice · **Rule:** `/evaluate-design` card variety
+
+Research Administration has two grids of three bordered cards. The second,
+research computing and shared facilities, takes the light colour overlay card,
+as the home page's "Quick answers" does, so the two sets don't read as one
+repeated block.
+
+```html
+<umd-element-card-overlay>
+  <p slot="eyebrow">High performance computing</p>
+  <p slot="headline"><a href="…">Zaratan HPC cluster</a></p>
+  <div slot="text"><p>…</p></div>
+  <div slot="actions">
+    <umd-element-call-to-action data-display="secondary"><a href="…">Getting started</a></umd-element-call-to-action>
+  </div>
+</umd-element-card-overlay>
+```
 
 ---
 
@@ -935,17 +960,21 @@ Reference (inside the interior column, see Reference pages):
 </section>
 ```
 
-### A stack with no heading, on a landing page
-**Label:** House practice · **Rule:** §20, §32
+### Outside sticky columns: the 992px lock
+**Label:** House practice · **Rule:** §32
 
 Research Administration follows its cards with seven accordions, and the Senate
-follows its leadership with three, with no heading of their own. With nothing to
-stick, sticky columns don't apply, and on a landing page there is no reading
-column to join. They take the page's 1600px lock, so they share its left edge.
+follows its leadership with three, with no heading of their own, so sticky
+columns don't apply. Live sets them at full width. On a landing page an
+accordion stack is always centred in the 992px lock unless it sits in the
+static column of sticky columns: accordion bodies are lists and links, and they
+read badly at 1280px or 1600px.
+
+Live: `<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing"><div><umd-element-accordion-item …>`
 
 Reference:
 ```html
-<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
+<section class="umd-layout-space-horizontal-small umd-layout-space-vertical-landing">
   <div>
     <umd-element-accordion-item data-visual-open="true">…</umd-element-accordion-item>
     …
