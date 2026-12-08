@@ -15,6 +15,9 @@ That is the file to hand an LLM that is updating the UMD Sites templates.
 | `pages/index.html` | https://clarknet.cool.umd.edu/ |
 | `pages/people-hr/getting-started.html` | https://clarknet.cool.umd.edu/getting-started |
 | `pages/people-hr/staff-hiring.html` | https://clarknet.cool.umd.edu/staff-hiring |
+| `pages/research/index.html` | https://clarknet.cool.umd.edu/research-administration |
+| `pages/departments/index.html` | https://clarknet.cool.umd.edu/departments |
+| `pages/senate/index.html` | https://clarknet.cool.umd.edu/senate |
 | `pages/asme/index.html` | https://asme.cool.umd.edu/ (main content only, under ClarkNet's chrome) |
 
 Links to pages this repo doesn't rebuild go to the live site.

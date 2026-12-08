@@ -44,24 +44,30 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Hero | Home pages: parent-unit name as a bold caps line under the headline, not a gold eyebrow | House practice | home, asme |
 | Hero + stats | Stats on a dark band that runs on from the dark hero | House practice | home |
 | Stats | Block stats: no accent line, label in a `<div>`, no dark theme, fill row height; drop `data-four-across` | Defect / House practice | home |
-| Section intro + cards | One section, not two | House practice | home, asme |
+| Section intro + cards | One section, not two | House practice | home, asme, research, departments |
 | Pathway | No width lock around it | Defect | home, asme |
 | News | Four articles in four columns, not three | House practice | home |
-| Headed sections | One 22px all-caps heading style for labelled grids and About | House practice | home |
-| Rich text | 22px caps heading outside the rich-text block (rule above only where the source has one); drop `site-rt-h`/`site-md` CSS | House practice | home |
+| Headed sections | One 22px all-caps heading style for labelled grids and About | House practice | home, departments, senate |
+| Rich text | 22px caps heading outside the rich-text block (rule above only where the source has one); drop `site-rt-h`/`site-md` CSS | House practice | home, departments |
 | Rich text | List items hold their text directly, not in a `<div>` | House practice | every page |
 | Cards | "Quick answers" as light overlay cards, not a second grid of standard cards | House practice | home |
+| Cards | A directory of units in a grid, not a card carousel | House practice | departments |
+| People | No portraits: tabular rows, not block person cards (which draw a stock silhouette) | Defect | senate |
+| People | A people list with a heading as sticky columns | House practice | senate |
 | Last section | No bottom margin on a dark section that sits on the footer | Defect | every page |
 | Section pages | One layout: landing locks and spacing, not an interior hero on landing parts | House practice | section pages |
-| Section pages | Section landing pages: dark stacked hero with no image, not the minimal hero | House practice | getting-started |
+| Section pages | A landing page is the page a main-nav section link points to | House practice | research, departments, senate |
+| Section pages | Section landing pages: dark stacked hero with no image, not the minimal hero | House practice | getting-started, research, departments, senate |
 | Reference pages | Minimal hero, then one centred 992px column; heading and text above each accordion stack | House practice | staff-hiring |
-| Breadcrumb | After the hero, links side by side, not in `<li>` | Defect | section pages |
-| Breadcrumb | No unlinked middle crumb: it gets no separator | Defect | staff-hiring |
-| Accordion | Heading, intro and accordions as sticky columns, not a section intro over a list | House practice | getting-started |
-| Accordion | Body wrapped in `umd-text-rich-advanced` | Defect | getting-started, staff-hiring |
-| Accordion | A stack with no heading of its own joins the rich-text column above it | House practice | staff-hiring |
-| Accordion | Sub-headings as `<h3 class="umd-sans-large">`, not `site-rt-h` + `umd-sans-extralarge` | House practice | staff-hiring |
+| Breadcrumb | After the hero, links side by side, not in `<li>`; every section page has one | Defect | section pages |
+| Breadcrumb | No unlinked middle crumb: it gets no separator | Defect | staff-hiring, research, departments |
+| Accordion | Heading, intro and accordions as sticky columns, not a section intro over a list | House practice | getting-started, research |
+| Accordion | Body wrapped in `umd-text-rich-advanced` | Defect | every page with accordions |
+| Accordion | A stack with no heading of its own joins the rich-text column above it (reference pages) | House practice | staff-hiring |
+| Accordion | A stack with no heading of its own on a landing page takes the page's 1600px lock | House practice | research, senate |
+| Accordion | Sub-headings as `<h3 class="umd-sans-large">`, not `site-rt-h` + `umd-sans-extralarge` | House practice | staff-hiring, senate |
 | Pathway | Standard Maryland pathway with no image → banner promo | Defect | getting-started |
+| Pathway | Standard dark pathway with no image, last on the page → brand chevron promo | Defect | research |
 
 ---
 
@@ -432,6 +438,42 @@ The banner promo has no eyebrow slot, so "Questions?" is dropped (see Content
 suggestions). The default gold banner needs a primary CTA, not the outline-dark
 one the red pathway used.
 
+### A dark pathway with no image, last on the page: use the brand chevron promo
+**Label:** Defect · **Rule:** §5, `ds-known-issues.json` `pathway-standard-theme`
+
+Research Administration ends on a standard pathway with `data-theme="dark"` and
+no image, with the same unfilled, unpadded column as the Maryland one. As the
+last section it sits on the black footer, which is what the brand chevron promo
+is for: eyebrow, headline, text and action carry over unchanged, and it goes in
+a bare `<div>` with no bottom margin (see "Last section before the footer").
+
+Live:
+```html
+<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">
+  <umd-element-pathway data-theme="dark">
+    <span slot="eyebrow">Associate Dean for Research</span>
+    <h2 slot="headline">Get help building a stronger proposal</h2>
+    <p slot="text">…</p>
+    <div slot="actions">…</div>
+  </umd-element-pathway>
+</section>
+```
+
+Reference:
+```html
+<div>
+  <umd-element-brand-chevron-promo data-animation="false">
+    <p slot="eyebrow">Associate Dean for Research</p>
+    <h2 slot="headline">Get help building a stronger proposal</h2>
+    <div slot="text"><p>…</p></div>
+    <div slot="actions">…</div>
+  </umd-element-brand-chevron-promo>
+</div>
+```
+
+Not last on the page, a dark pathway with no image takes the banner promo on its
+dark theme instead.
+
 ---
 
 ## Headed sections
@@ -524,6 +566,115 @@ set has no images, which is what the overlay card's colour variant is for: no
 </umd-element-card-overlay>
 ```
 
+### A unit directory in a grid, not a carousel
+**Label:** House practice · **Rule:** §27
+
+Departments & Institutes puts all eight departments in `umd-element-carousel-cards`.
+A carousel shows three at a time, so five of the eight are hidden on a page that
+people come to in order to find their unit. A four-column grid shows all eight in
+two rows, under a section intro that carries the carousel's headline and text.
+The cards are the same bordered cards as the research institutes below them,
+since both are unit directories. Live's dark cards were for the carousel's dark
+surface and go with it.
+
+Live:
+```html
+<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">
+  <umd-element-carousel-cards>
+    <h2 slot="headline">Engineering departments</h2>
+    <div slot="text"><p>…</p></div>
+    <div slot="cards">
+      <umd-element-card data-theme="dark">…</umd-element-card>
+      …
+    </div>
+  </umd-element-carousel-cards>
+</section>
+```
+
+Reference:
+```html
+<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
+  <umd-element-section-intro include-separator="">
+    <h2 slot="headline">Engineering departments</h2>
+    <p slot="text">…</p>
+  </umd-element-section-intro>
+  <div class="umd-layout-grid-gap-four">
+    <umd-element-card class="umd-layout-grid-child-fill-height" data-visual-image-aligned="true" data-visual-bordered="true">…</umd-element-card>
+    …
+  </div>
+</section>
+```
+
+A card carousel suits a set people browse, such as news or stories, and not a set
+they look things up in.
+
+---
+
+## People
+
+### No portraits: tabular rows, not block person cards
+**Label:** Defect · **Rule:** registry `person`
+
+The Senate's leadership is three `umd-element-person` cards in the default block
+display, with no `image` slot. With no image, the block card draws a grey stock
+silhouette in its place, so three leaders appear as three placeholder portraits.
+The tabular display has no image area and carries the name and title on their
+own, as the Senate's other people lists already do.
+
+Live:
+```html
+<div class="umd-layout-grid-gap-three">
+  <umd-element-person>
+    <p slot="name">Alejandra Mercado</p>
+    <p slot="job-title">Senate Chair</p>
+  </umd-element-person>
+  …
+</div>
+```
+
+Reference:
+```html
+<div class="umd-layout-grid-gap-stacked">
+  <umd-element-person data-display="tabular">
+    <p slot="name">Alejandra Mercado</p>
+    <p slot="job-title">Senate Chair</p>
+  </umd-element-person>
+  …
+</div>
+```
+
+With portraits, block cards go in the bordered person grid
+(`umd-layout-grid-border-three`, with `class="umd-shell-person-grid-helper"` on
+each card), not a gap grid.
+
+### A people list with a heading: sticky columns
+**Label:** House practice · **Rule:** §20
+
+Each Senate committee is a section intro in one section and a stack of tabular
+rows in the next, at full width. On a landing page a heading and intro over a
+long list is a sticky-columns layout, the same as an accordion stack: the
+heading and its text stay in view on the left while the rows scroll on the
+right. The Senators and leadership lists have a heading and no text, and take
+the same layout so that all five lists on the page line up.
+
+Reference:
+```html
+<section class="umd-layout-space-vertical-landing">
+  <umd-element-sticky-columns class="umd-layout-space-horizontal-larger" data-layout-position="100px">
+    <div slot="sticky-column">
+      <h2 class="umd-sans-largest-uppercase mb-md">Engineering Senate Executive Committee (ESEC)</h2>
+      <div class="umd-text-rich-advanced"><p>…</p></div>
+    </div>
+    <div slot="static-column">
+      <div class="umd-layout-grid-gap-stacked">
+        <umd-element-person data-display="tabular">…</umd-element-person>
+        …
+      </div>
+    </div>
+  </umd-element-sticky-columns>
+</section>
+```
+
 ---
 
 ## Last section before the footer
@@ -544,11 +695,23 @@ Reference: `<div><umd-element-brand-chevron-promo …>`
 
 ## Section pages
 
-Getting Started mixes two layouts: an interior hero (`hero-minimal`) on top of
-landing-page parts and widths. UMD Web Services commits to one. Getting Started
-is a section landing page, so it is built as a landing page: landing locks,
-landing spacing and a landing hero. Staff & Hiring is a reference page (policies
-and templates), so it is built as an interior page instead (see Reference pages).
+Live section pages mix two layouts: an interior hero (`hero-minimal`) on top of
+landing-page parts and widths. UMD Web Services commits to one per page.
+
+### Which pages are landing pages
+**Label:** House practice · **Rule:** §21
+
+A landing page is the page a main-nav section link points to: Research goes to
+Research Administration, Departments to Departments & Institutes, Senate to the
+Engineering Senate. Those get the landing layout: landing hero, landing locks
+and landing spacing. Everything below them is a reference page (see Reference
+pages), whatever its content.
+
+Exceptions are allowed where a page's role calls for it. Getting Started sits
+under People & HR, but it is the site's front door for new staff, so it is built
+as a landing page. Staff & Hiring, which the People & HR link points to, is a
+page of policies and templates, so it is built as a reference page. Those two
+are the exceptions; the rule is what a template should default to.
 
 ### Dark stacked hero, no image (section landing pages)
 **Label:** House practice · **Rule:** §22, §23
@@ -694,6 +857,16 @@ a link, so the plain crumb runs into the next one ("People & HRStaff &
 Hiring"). The reference leaves it out: Home / Staff & Hiring. A People &
 HR landing page would let it come back as a link (see Content suggestions).
 
+Research Administration and Departments & Institutes have the same plain middle
+crumb ("Research", "Departments"). Those pages are the section, so the crumb
+goes: Home / Research Administration.
+
+### Every section page has one
+**Label:** House practice · **Rule:** §21
+
+The Engineering Senate has no breadcrumb, though every other section page does.
+The reference adds Home / Engineering Senate, after the hero like the others.
+
 ---
 
 ## Accordion
@@ -744,7 +917,7 @@ Reference:
 
 `data-layout-position` is the sticky header's height, so the heading clears it.
 
-### A stack with no heading joins the column above
+### A stack with no heading joins the column above (reference pages)
 **Label:** House practice · **Rule:** §18, §32
 
 Staff & Hiring follows its "Workday" text with six accordions that have no
@@ -759,6 +932,24 @@ Reference (inside the interior column, see Reference pages):
   <div class="umd-text-rich-advanced umd-layout-space-vertical-interior-child">…</div>
   <umd-element-accordion-item data-visual-open="true">…</umd-element-accordion-item>
   …
+</section>
+```
+
+### A stack with no heading, on a landing page
+**Label:** House practice · **Rule:** §20, §32
+
+Research Administration follows its cards with seven accordions, and the Senate
+follows its leadership with three, with no heading of their own. With nothing to
+stick, sticky columns don't apply, and on a landing page there is no reading
+column to join. They take the page's 1600px lock, so they share its left edge.
+
+Reference:
+```html
+<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
+  <div>
+    <umd-element-accordion-item data-visual-open="true">…</umd-element-accordion-item>
+    …
+  </div>
 </section>
 ```
 
@@ -816,3 +1007,26 @@ Site Builder's Ask Claude can make the same suggestion.
   chevron promo ("Join ASME on TerpLink") all ask the reader to join something,
   and the last two are back-to-back promos. Keeping the hero button and one
   closing promo would make each call stronger. Kept as is, since it is content.
+- **Research Administration: the hero button and the first card go to the same
+  form.** "Request proposal help" and "Request proposal development help" both
+  open the ADR Service Desk request. One of them could point elsewhere, or the
+  card could go.
+- **Research Administration: a heading for the seven accordions.** "Proposal
+  preparation" through "ADR team tools" have no heading of their own. With one
+  and a sentence of intro, they would take sticky columns like Research
+  compliance below them. Not added: it would be new copy.
+- **Departments & Institutes: the eyebrow repeats the headline.** "Departments"
+  over "Departments & Institutes" says the same thing twice. Section pages keep
+  the section name as the eyebrow, so it stays; a different eyebrow, or none,
+  is the site owner's call.
+- **Departments & Institutes: the closing heading and sentence say the same
+  thing.** "Need a unit head or business officer?" is followed by "Looking for a
+  unit head or business officer? See Contacts." The sentence could drop its
+  question, or the block could become a banner promo with a "Find a contact"
+  button.
+- **Engineering Senate: an unfinished agenda link.** The spring 2026 meeting
+  reads "Agenda [TO DO: add link]" on the live site. Kept verbatim; it needs the
+  link or the word removed.
+- **Engineering Senate: leadership portraits.** With photos of the chair, chair
+  elect and past chair, leadership could take block person cards in a bordered
+  grid, setting it apart from the lists below.
