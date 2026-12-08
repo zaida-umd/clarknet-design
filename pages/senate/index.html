@@ -1270,24 +1270,20 @@
       </div>
     </section>
 
-    <!-- LEADERSHIP — Section type: People list, as sticky columns. Live sets three
-         block person cards with no portraits, and a block card with no image
-         draws a stock silhouette in its place. Tabular rows carry a name and
-         title without one, and match the other people lists on the page. -->
-    <section class="umd-layout-space-vertical-landing">
-      <umd-element-sticky-columns class="umd-layout-space-horizontal-larger" data-layout-position="100px">
-        <div slot="sticky-column">
-          <h2 class="umd-sans-largest-uppercase">Senate leadership</h2>
-        </div>
-        <div slot="static-column">
-          <div class="umd-layout-grid-gap-stacked">
-            <umd-element-person data-display="tabular"><p slot="name">Alejandra Mercado</p><p slot="job-title">Senate Chair</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Beatrice Kondo</p><p slot="job-title">Senate Chair Elect</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Nikhil Chopra</p><p slot="job-title">Immediate Past Chair</p></umd-element-person>
-          </div>
-        </div>
-      </umd-element-sticky-columns>
+    <!-- LEADERSHIP — Section type: People grid. Three leaders as block
+         person cards in the bordered person grid, with the helper class on
+         every card for its padding (LAYOUT-PATTERNS "Border Grid"). Live uses
+         a gap grid under a bare 40px heading. No portraits, so each card shows
+         the component's stock silhouette (see Content suggestions). -->
+    <section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
+      <h2 class="umd-sans-larger-bold text-black mb-md" style="text-transform: uppercase;">Senate leadership</h2>
+      <div class="umd-layout-grid-border-three">
+        <umd-element-person class="umd-shell-person-grid-helper"><p slot="name">Alejandra Mercado</p><p slot="job-title">Senate Chair</p></umd-element-person>
+        <umd-element-person class="umd-shell-person-grid-helper"><p slot="name">Beatrice Kondo</p><p slot="job-title">Senate Chair Elect</p></umd-element-person>
+        <umd-element-person class="umd-shell-person-grid-helper"><p slot="name">Nikhil Chopra</p><p slot="job-title">Immediate Past Chair</p></umd-element-person>
+      </div>
     </section>
+
     <!-- MEETINGS AND DOCUMENTS — Section type: Accordion. Three accordions
          with no heading of their own, so nothing to stick (RULES.md §20).
          Outside sticky columns, a landing-page accordion stack takes the
@@ -1304,49 +1300,48 @@
     <!-- SENATORS — Section type: People list, as sticky columns. Live sets a bare
          40px heading over a full-width stack of tabular rows. The four people
          lists on this page share one layout: heading on the left, rows on the
-         right. The tabular person rows go in a stacked grid in the static column. -->
+         right. The tabular rows are direct children of the static column: they
+         space and divide themselves, and a grid wrapper doubles the gap. -->
     <section class="umd-layout-space-vertical-landing">
       <umd-element-sticky-columns class="umd-layout-space-horizontal-larger" data-layout-position="100px">
         <div slot="sticky-column">
           <h2 class="umd-sans-largest-uppercase">Senators</h2>
         </div>
         <div slot="static-column">
-          <div class="umd-layout-grid-gap-stacked">
-            <umd-element-person data-display="tabular"><p slot="name">Christoph Brehm</p><p slot="job-title">Senator</p><p slot="association">Aerospace</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Mary Bowden</p><p slot="job-title">Senator</p><p slot="association">Aerospace</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Robert Sanner</p><p slot="job-title">Senator</p><p slot="association">Aerospace</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Catherine Kuo</p><p slot="job-title">Senator</p><p slot="association">Bioengineering</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Jimmy Azarnoosh</p><p slot="job-title">Senator</p><p slot="association">Bioengineering</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Joe Huang</p><p slot="job-title">Senator</p><p slot="association">Bioengineering</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Amy Karlsson</p><p slot="job-title">Senator</p><p slot="association">Chemical &amp; Biomolecular</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Esohe Fawole</p><p slot="job-title">Senator</p><p slot="association">Chemical &amp; Biomolecular</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Panagiotis Dimitrakopoulos</p><p slot="job-title">Senator</p><p slot="association">Chemical &amp; Biomolecular</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Jongwan Eun</p><p slot="job-title">Senator</p><p slot="association">Civil &amp; Environmental</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Marya Anderson</p><p slot="job-title">Senator</p><p slot="association">Civil &amp; Environmental</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Yunfeng Zhang</p><p slot="job-title">Senator</p><p slot="association">Civil &amp; Environmental</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">André Tits</p><p slot="job-title">Senator</p><p slot="association">Electrical &amp; Computer</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Ali Tohidi</p><p slot="job-title">Senator</p><p slot="association">Fire Protection</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Rosalie Hrybyk</p><p slot="job-title">Senator</p><p slot="association">Fire Protection</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Amber Johnson</p><p slot="job-title">Senator</p><p slot="association">Materials Science &amp; Engineering</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Ashwani Gupta</p><p slot="job-title">Senator</p><p slot="association">Mechanical</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Avik Dutt</p><p slot="job-title">Senator</p><p slot="association">Mechanical</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Cecelia Huertas Cerdeira</p><p slot="job-title">Senator</p><p slot="association">Mechanical</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Chandra Thamire</p><p slot="job-title">Senator</p><p slot="association">Mechanical</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Nikhil Chopra</p><p slot="job-title">Senator</p><p slot="association">Mechanical</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Alejandra Mercado</p><p slot="job-title">Senator, exempt staff</p><p slot="association">Electrical &amp; Computer</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Daniela Benites</p><p slot="job-title">Senator, exempt staff</p><p slot="association">Clark School Communications</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Heather Mattern</p><p slot="job-title">Senator, exempt staff</p><p slot="association">Mtech</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Julianna Bynoe</p><p slot="job-title">Senator, exempt staff</p><p slot="association">Institute for Systems Research</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Shannon Bate</p><p slot="job-title">Senator, exempt staff</p><p slot="association">Engineering Academic Services</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Ambi Narula</p><p slot="job-title">Senator, non-exempt staff</p><p slot="association">Mtech</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Shiv Anderson</p><p slot="job-title">Senator, undergraduate students</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Ikeoluwa &quot;Ike&quot; Gbolagun</p><p slot="job-title">Senator, undergraduate students</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Jordan Unikel</p><p slot="job-title">Senator, undergraduate students</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Sydney Overton</p><p slot="job-title">Senator, graduate students</p><p slot="association">Electrical &amp; Computer</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Rishi Mehta</p><p slot="job-title">Senator, graduate students</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Mohammad Fazelpour</p><p slot="job-title">Senator, at large, PTK</p><p slot="association">Mechanical</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Nicole Mogul</p><p slot="job-title">Senator, at large, PTK</p><p slot="association">Electrical &amp; Computer</p></umd-element-person>
-          </div>
+          <umd-element-person data-display="tabular"><p slot="name">Christoph Brehm</p><p slot="job-title">Senator</p><p slot="association">Aerospace</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Mary Bowden</p><p slot="job-title">Senator</p><p slot="association">Aerospace</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Robert Sanner</p><p slot="job-title">Senator</p><p slot="association">Aerospace</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Catherine Kuo</p><p slot="job-title">Senator</p><p slot="association">Bioengineering</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Jimmy Azarnoosh</p><p slot="job-title">Senator</p><p slot="association">Bioengineering</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Joe Huang</p><p slot="job-title">Senator</p><p slot="association">Bioengineering</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Amy Karlsson</p><p slot="job-title">Senator</p><p slot="association">Chemical &amp; Biomolecular</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Esohe Fawole</p><p slot="job-title">Senator</p><p slot="association">Chemical &amp; Biomolecular</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Panagiotis Dimitrakopoulos</p><p slot="job-title">Senator</p><p slot="association">Chemical &amp; Biomolecular</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Jongwan Eun</p><p slot="job-title">Senator</p><p slot="association">Civil &amp; Environmental</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Marya Anderson</p><p slot="job-title">Senator</p><p slot="association">Civil &amp; Environmental</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Yunfeng Zhang</p><p slot="job-title">Senator</p><p slot="association">Civil &amp; Environmental</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">André Tits</p><p slot="job-title">Senator</p><p slot="association">Electrical &amp; Computer</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Ali Tohidi</p><p slot="job-title">Senator</p><p slot="association">Fire Protection</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Rosalie Hrybyk</p><p slot="job-title">Senator</p><p slot="association">Fire Protection</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Amber Johnson</p><p slot="job-title">Senator</p><p slot="association">Materials Science &amp; Engineering</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Ashwani Gupta</p><p slot="job-title">Senator</p><p slot="association">Mechanical</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Avik Dutt</p><p slot="job-title">Senator</p><p slot="association">Mechanical</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Cecelia Huertas Cerdeira</p><p slot="job-title">Senator</p><p slot="association">Mechanical</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Chandra Thamire</p><p slot="job-title">Senator</p><p slot="association">Mechanical</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Nikhil Chopra</p><p slot="job-title">Senator</p><p slot="association">Mechanical</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Alejandra Mercado</p><p slot="job-title">Senator, exempt staff</p><p slot="association">Electrical &amp; Computer</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Daniela Benites</p><p slot="job-title">Senator, exempt staff</p><p slot="association">Clark School Communications</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Heather Mattern</p><p slot="job-title">Senator, exempt staff</p><p slot="association">Mtech</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Julianna Bynoe</p><p slot="job-title">Senator, exempt staff</p><p slot="association">Institute for Systems Research</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Shannon Bate</p><p slot="job-title">Senator, exempt staff</p><p slot="association">Engineering Academic Services</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Ambi Narula</p><p slot="job-title">Senator, non-exempt staff</p><p slot="association">Mtech</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Shiv Anderson</p><p slot="job-title">Senator, undergraduate students</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Ikeoluwa &quot;Ike&quot; Gbolagun</p><p slot="job-title">Senator, undergraduate students</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Jordan Unikel</p><p slot="job-title">Senator, undergraduate students</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Sydney Overton</p><p slot="job-title">Senator, graduate students</p><p slot="association">Electrical &amp; Computer</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Rishi Mehta</p><p slot="job-title">Senator, graduate students</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Mohammad Fazelpour</p><p slot="job-title">Senator, at large, PTK</p><p slot="association">Mechanical</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Nicole Mogul</p><p slot="job-title">Senator, at large, PTK</p><p slot="association">Electrical &amp; Computer</p></umd-element-person>
         </div>
       </umd-element-sticky-columns>
     </section>
@@ -1361,19 +1356,17 @@
           </div>
         </div>
         <div slot="static-column">
-          <div class="umd-layout-grid-gap-stacked">
-            <umd-element-person data-display="tabular"><p slot="name">Alejandra Mercado</p><p slot="job-title">ESEC Chair</p><p slot="association">Senate Chair</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Ambi Narula</p><p slot="job-title">Member</p><p slot="association">Program Administrative Specialist, non-exempt staff</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">André Tits</p><p slot="job-title">Member and Parliamentarian (ex officio, non-voting)</p><p slot="association">Professor, tenure-track faculty</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Beatrice Kondo</p><p slot="job-title">Member</p><p slot="association">Senate Chair Elect</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Isabella Carll</p><p slot="job-title">Member</p><p slot="association">Undergraduate student</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Kerri Poppler James</p><p slot="job-title">Member</p><p slot="association">Director, exempt staff</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Ray Phaneuf</p><p slot="job-title">Member</p><p slot="association">Professor, tenure-track faculty</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Sydney Overton</p><p slot="job-title">Member</p><p slot="association">Graduate research assistant, graduate student</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Laurie C Brown</p><p slot="job-title">Ex officio, non-voting</p><p slot="association">Senate&#039;s Executive Secretary</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Nikhil Chopra</p><p slot="job-title">Ex officio, non-voting</p><p slot="association">Immediate Past Chair</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Samuel Graham Jr.</p><p slot="job-title">Ex officio, non-voting</p><p slot="association">Dean of Engineering</p></umd-element-person>
-          </div>
+          <umd-element-person data-display="tabular"><p slot="name">Alejandra Mercado</p><p slot="job-title">ESEC Chair</p><p slot="association">Senate Chair</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Ambi Narula</p><p slot="job-title">Member</p><p slot="association">Program Administrative Specialist, non-exempt staff</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">André Tits</p><p slot="job-title">Member and Parliamentarian (ex officio, non-voting)</p><p slot="association">Professor, tenure-track faculty</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Beatrice Kondo</p><p slot="job-title">Member</p><p slot="association">Senate Chair Elect</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Isabella Carll</p><p slot="job-title">Member</p><p slot="association">Undergraduate student</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Kerri Poppler James</p><p slot="job-title">Member</p><p slot="association">Director, exempt staff</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Ray Phaneuf</p><p slot="job-title">Member</p><p slot="association">Professor, tenure-track faculty</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Sydney Overton</p><p slot="job-title">Member</p><p slot="association">Graduate research assistant, graduate student</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Laurie C Brown</p><p slot="job-title">Ex officio, non-voting</p><p slot="association">Senate&#039;s Executive Secretary</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Nikhil Chopra</p><p slot="job-title">Ex officio, non-voting</p><p slot="association">Immediate Past Chair</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Samuel Graham Jr.</p><p slot="job-title">Ex officio, non-voting</p><p slot="association">Dean of Engineering</p></umd-element-person>
         </div>
       </umd-element-sticky-columns>
     </section>
@@ -1388,18 +1381,16 @@
           </div>
         </div>
         <div slot="static-column">
-          <div class="umd-layout-grid-gap-stacked">
-            <umd-element-person data-display="tabular"><p slot="name">Ambi Narula</p><p slot="job-title">Committee Chair</p><p slot="association">Program Administrative Specialist, non-exempt staff</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Brian Roun</p><p slot="job-title">Member</p><p slot="association">Undergraduate student</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Carla Li</p><p slot="job-title">Member</p><p slot="association">Undergraduate student</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Darren Eric Pierre</p><p slot="job-title">Member</p><p slot="association">Senior Lecturer, professional track faculty</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Isabel Lloyd</p><p slot="job-title">Member</p><p slot="association">Associate Professor, tenure-track faculty</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Lauren Gomes</p><p slot="job-title">Member</p><p slot="association">Graduate student</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Peter Sunderland</p><p slot="job-title">Member</p><p slot="association">Professor, tenure-track faculty</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Proma Bhattacharaya</p><p slot="job-title">Member</p><p slot="association">Post-doctoral associate</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Richard Lee Blanton</p><p slot="job-title">Member</p><p slot="association">Faculty specialist</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Zhambyl Shaikhanov</p><p slot="job-title">Member</p><p slot="association">Assistant Professor, tenure-track faculty</p></umd-element-person>
-          </div>
+          <umd-element-person data-display="tabular"><p slot="name">Ambi Narula</p><p slot="job-title">Committee Chair</p><p slot="association">Program Administrative Specialist, non-exempt staff</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Brian Roun</p><p slot="job-title">Member</p><p slot="association">Undergraduate student</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Carla Li</p><p slot="job-title">Member</p><p slot="association">Undergraduate student</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Darren Eric Pierre</p><p slot="job-title">Member</p><p slot="association">Senior Lecturer, professional track faculty</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Isabel Lloyd</p><p slot="job-title">Member</p><p slot="association">Associate Professor, tenure-track faculty</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Lauren Gomes</p><p slot="job-title">Member</p><p slot="association">Graduate student</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Peter Sunderland</p><p slot="job-title">Member</p><p slot="association">Professor, tenure-track faculty</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Proma Bhattacharaya</p><p slot="job-title">Member</p><p slot="association">Post-doctoral associate</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Richard Lee Blanton</p><p slot="job-title">Member</p><p slot="association">Faculty specialist</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Zhambyl Shaikhanov</p><p slot="job-title">Member</p><p slot="association">Assistant Professor, tenure-track faculty</p></umd-element-person>
         </div>
       </umd-element-sticky-columns>
     </section>
@@ -1414,18 +1405,16 @@
           </div>
         </div>
         <div slot="static-column">
-          <div class="umd-layout-grid-gap-stacked">
-            <umd-element-person data-display="tabular"><p slot="name">Dimitrios Goulias</p><p slot="job-title">Committee Chair</p><p slot="association">Associate Professor, tenure-track faculty</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Alex Beyer</p><p slot="job-title">Member</p><p slot="association">Graduate student</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Ambi Narula</p><p slot="job-title">Member</p><p slot="association">Program Administrative Specialist, non-exempt staff</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Catherine Hamel</p><p slot="job-title">Member</p><p slot="association">Senior Lecturer, professional track faculty</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Chunsheng Wang</p><p slot="job-title">Member</p><p slot="association">Professor, tenure-track faculty</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">George Syrmos</p><p slot="job-title">Member</p><p slot="association">Assistant Dean for Continuing Education, exempt staff</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Mary Bowden</p><p slot="job-title">Member</p><p slot="association">Senior Lecturer, professional track faculty</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Nataly Romero</p><p slot="job-title">Member</p><p slot="association">Undergraduate student</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Sanghamitra Dutta</p><p slot="job-title">Member</p><p slot="association">Assistant Professor, tenure-track faculty</p></umd-element-person>
-            <umd-element-person data-display="tabular"><p slot="name">Sierra Chapman-Horsby</p><p slot="job-title">Member</p><p slot="association">Undergraduate student</p></umd-element-person>
-          </div>
+          <umd-element-person data-display="tabular"><p slot="name">Dimitrios Goulias</p><p slot="job-title">Committee Chair</p><p slot="association">Associate Professor, tenure-track faculty</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Alex Beyer</p><p slot="job-title">Member</p><p slot="association">Graduate student</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Ambi Narula</p><p slot="job-title">Member</p><p slot="association">Program Administrative Specialist, non-exempt staff</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Catherine Hamel</p><p slot="job-title">Member</p><p slot="association">Senior Lecturer, professional track faculty</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Chunsheng Wang</p><p slot="job-title">Member</p><p slot="association">Professor, tenure-track faculty</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">George Syrmos</p><p slot="job-title">Member</p><p slot="association">Assistant Dean for Continuing Education, exempt staff</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Mary Bowden</p><p slot="job-title">Member</p><p slot="association">Senior Lecturer, professional track faculty</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Nataly Romero</p><p slot="job-title">Member</p><p slot="association">Undergraduate student</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Sanghamitra Dutta</p><p slot="job-title">Member</p><p slot="association">Assistant Professor, tenure-track faculty</p></umd-element-person>
+          <umd-element-person data-display="tabular"><p slot="name">Sierra Chapman-Horsby</p><p slot="job-title">Member</p><p slot="association">Undergraduate student</p></umd-element-person>
         </div>
       </umd-element-sticky-columns>
     </section>

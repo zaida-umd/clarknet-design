@@ -56,7 +56,8 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Cards | Research institutes as light overlay cards | House practice | departments |
 | Cards | A standard card's action is a secondary CTA, not outline | House practice | research |
 | Cards | A second card grid on the page as light overlay cards, for variety | House practice | research |
-| People | No portraits: tabular rows, not block person cards (which draw a stock silhouette) | Defect | senate |
+| People | Leadership as block person cards in the bordered person grid, not a gap grid | House practice | senate |
+| People | Tabular person rows with no grid wrapper: they space and divide themselves | Defect | senate |
 | People | A people list with a heading as sticky columns | House practice | senate |
 | Last section | No bottom margin on a dark section that sits on the footer | Defect | every page |
 | Section pages | One layout: landing locks and spacing, not an interior hero on landing parts | House practice | section pages |
@@ -707,40 +708,62 @@ repeated block.
 
 ## People
 
-### No portraits: tabular rows, not block person cards
-**Label:** Defect · **Rule:** registry `person`
+### Leadership: block cards in the bordered person grid
+**Label:** House practice · **Rule:** LAYOUT-PATTERNS "Border Grid"
 
-The Senate's leadership is three `umd-element-person` cards in the default block
-display, with no `image` slot. With no image, the block card draws a grey stock
-silhouette in its place, so three leaders appear as three placeholder portraits.
-The tabular display has no image area and carries the name and title on their
-own, as the Senate's other people lists already do.
+The Senate's three leaders are block `umd-element-person` cards in a gap grid,
+under a bare 40px heading. A person grid is the bordered cell grid, and every
+card carries `umd-shell-person-grid-helper`, which sets its cell padding. The
+heading is the 22px caps label (see Headed sections).
 
 Live:
 ```html
-<div class="umd-layout-grid-gap-three">
-  <umd-element-person>
-    <p slot="name">Alejandra Mercado</p>
-    <p slot="job-title">Senate Chair</p>
-  </umd-element-person>
+<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">
+  <h2 class="umd-sans-largest umd-layout-space-vertical-headline-large">Senate leadership</h2>
+  <div class="umd-layout-grid-gap-three">
+    <umd-element-person><p slot="name">Alejandra Mercado</p><p slot="job-title">Senate Chair</p></umd-element-person>
+    …
+  </div>
+</section>
+```
+
+Reference:
+```html
+<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
+  <h2 class="umd-sans-larger-bold text-black mb-md" style="text-transform: uppercase;">Senate leadership</h2>
+  <div class="umd-layout-grid-border-three">
+    <umd-element-person class="umd-shell-person-grid-helper"><p slot="name">Alejandra Mercado</p><p slot="job-title">Senate Chair</p></umd-element-person>
+    …
+  </div>
+</section>
+```
+
+With no `image` slot, the block card draws a grey stock silhouette in place of
+a portrait (see Content suggestions).
+
+### Tabular rows: no grid wrapper
+**Label:** Defect · **Rule:** registry `person`
+
+The design system spaces tabular person rows itself: each row after the first
+gets a 24px top margin, a 1px divider and 24px top padding. Live wraps the rows
+in `umd-layout-grid-gap-stacked`, whose 24–40px gap stacks on that margin, so
+each row has up to 64px of space under its text and 24px above it. The rows go
+in as direct siblings, like accordions.
+
+Live:
+```html
+<div class="umd-layout-grid-gap-stacked">
+  <umd-element-person data-display="tabular">…</umd-element-person>
   …
 </div>
 ```
 
 Reference:
 ```html
-<div class="umd-layout-grid-gap-stacked">
-  <umd-element-person data-display="tabular">
-    <p slot="name">Alejandra Mercado</p>
-    <p slot="job-title">Senate Chair</p>
-  </umd-element-person>
-  …
-</div>
+<umd-element-person data-display="tabular">…</umd-element-person>
+<umd-element-person data-display="tabular">…</umd-element-person>
+…
 ```
-
-With portraits, block cards go in the bordered person grid
-(`umd-layout-grid-border-three`, with `class="umd-shell-person-grid-helper"` on
-each card), not a gap grid.
 
 ### A people list with a heading: sticky columns
 **Label:** House practice · **Rule:** §20
@@ -749,8 +772,8 @@ Each Senate committee is a section intro in one section and a stack of tabular
 rows in the next, at full width. On a landing page a heading and intro over a
 long list is a sticky-columns layout, the same as an accordion stack: the
 heading and its text stay in view on the left while the rows scroll on the
-right. The Senators and leadership lists have a heading and no text, and take
-the same layout so that all five lists on the page line up.
+right. The Senators list has a heading and no text, and takes the same layout
+so that all four lists line up.
 
 Reference:
 ```html
@@ -761,10 +784,8 @@ Reference:
       <div class="umd-text-rich-advanced"><p>…</p></div>
     </div>
     <div slot="static-column">
-      <div class="umd-layout-grid-gap-stacked">
-        <umd-element-person data-display="tabular">…</umd-element-person>
-        …
-      </div>
+      <umd-element-person data-display="tabular">…</umd-element-person>
+      …
     </div>
   </umd-element-sticky-columns>
 </section>
@@ -1128,9 +1149,9 @@ Site Builder's Ask Claude can make the same suggestion.
 - **Engineering Senate: an unfinished agenda link.** The spring 2026 meeting
   reads "Agenda [TO DO: add link]" on the live site. Kept verbatim; it needs the
   link or the word removed.
-- **Engineering Senate: leadership portraits.** With photos of the chair, chair
-  elect and past chair, leadership could take block person cards in a bordered
-  grid, setting it apart from the lists below.
+- **Engineering Senate: leadership portraits.** The three leadership cards have
+  no photos, so each shows the component's grey stock silhouette. Portraits of
+  the chair, chair elect and past chair would replace them.
 - **Research Administration: the "Associate Dean for Research" eyebrow.** The
   closing section intro has no eyebrow slot, so the reference drops it. The text
   already names the ENGR ADR team. Confirm the drop, or work the name into the
