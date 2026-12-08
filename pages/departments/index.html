@@ -1262,45 +1262,58 @@
       </umd-element-breadcrumb>
     </div>
 
-    <!-- DEPARTMENTS — Section type: Section intro + cards. CHANGES.md
-         "Cards". Live puts all eight departments in a card carousel, which
-         shows three at a time and hides the rest of a directory people come
-         here to scan. A four-column grid shows all eight in two rows. They
-         take the same bordered card as the institutes below: both are unit
-         directories. Live's dark cards were for the carousel's dark surface. -->
-    <section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
-      <umd-element-section-intro include-separator=""><h2 slot="headline">Engineering departments</h2><p slot="text">Eight departments, from aerospace to the world&#039;s only accredited undergraduate fire protection engineering program.</p></umd-element-section-intro>
-      <div class="umd-layout-grid-gap-four">
-        <umd-element-card class="umd-layout-grid-child-fill-height" data-visual-image-aligned="true" data-visual-bordered="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/aerospace-engineering">Aerospace Engineering</a></p><div slot="text"><p>Chair: Alison Flatau. Business officer: Otto Fandino.</p></div></umd-element-card>
-        <umd-element-card class="umd-layout-grid-child-fill-height" data-visual-image-aligned="true" data-visual-bordered="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/bioengineering">Bioengineering</a></p><div slot="text"><p>Chair: Alisa Morss Clyne. Business officer: Bill Churma.</p></div></umd-element-card>
-        <umd-element-card class="umd-layout-grid-child-fill-height" data-visual-image-aligned="true" data-visual-bordered="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/chemical-biomolecular-engineering">Chemical and Biomolecular Engineering</a></p><div slot="text"><p>Chair: Peter Kofinas. Business officer: Rachel Katz.</p></div></umd-element-card>
-        <umd-element-card class="umd-layout-grid-child-fill-height" data-visual-image-aligned="true" data-visual-bordered="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/civil-environmental-engineering">Civil and Environmental Engineering</a></p><div slot="text"><p>Chair: Nii Attoh-Okine. Business officer: Aphi Daigler.</p></div></umd-element-card>
-        <umd-element-card class="umd-layout-grid-child-fill-height" data-visual-image-aligned="true" data-visual-bordered="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/electrical-computer-engineering">Electrical and Computer Engineering</a></p><div slot="text"><p>Chair: Sennur Ulukus. Business officer: Kristin Little.</p></div></umd-element-card>
-        <umd-element-card class="umd-layout-grid-child-fill-height" data-visual-image-aligned="true" data-visual-bordered="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/fire-protection-engineering">Fire Protection Engineering</a></p><div slot="text"><p>Chair: Arnaud Trouvé. Business officer: Rachel Katz.</p></div></umd-element-card>
-        <umd-element-card class="umd-layout-grid-child-fill-height" data-visual-image-aligned="true" data-visual-bordered="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/materials-science-engineering">Materials Science and Engineering</a></p><div slot="text"><p>Chair: Ichiro Takeuchi. Business officer: Rachel Katz.</p></div></umd-element-card>
-        <umd-element-card class="umd-layout-grid-child-fill-height" data-visual-image-aligned="true" data-visual-bordered="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/mechanical-engineering">Mechanical Engineering</a></p><div slot="text"><p>Interim chair: F. Patrick McCluskey. Business officer: Jason Strahan.</p></div></umd-element-card>
+    <!-- DEPARTMENTS — Section type: Section intro + thumbnail carousel.
+         Live uses the card carousel, whose dark textured surface sits right
+         under the dark hero. The thumbnail carousel is light; the section
+         intro carries the carousel's headline and text. Cards are transparent
+         standard cards (RULES.md §27). No department has an image, so there is
+         no data-thumbnail. -->
+    <section class="umd-layout-space-vertical-landing">
+      <div class="umd-layout-space-horizontal-larger umd-layout-space-vertical-headline-large">
+        <umd-element-section-intro include-separator=""><h2 slot="headline">Engineering departments</h2><p slot="text">Eight departments, from aerospace to the world&#039;s only accredited undergraduate fire protection engineering program.</p></umd-element-section-intro>
+      </div>
+      <div class="umd-layout-space-horizontal-larger">
+        <umd-element-carousel-thumbnail>
+          <div slot="blocks">
+          <umd-element-card data-visual-transparent="true" data-visual-image-aligned="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/aerospace-engineering">Aerospace Engineering</a></p><div slot="text"><p>Chair: Alison Flatau. Business officer: Otto Fandino.</p></div></umd-element-card>
+          <umd-element-card data-visual-transparent="true" data-visual-image-aligned="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/bioengineering">Bioengineering</a></p><div slot="text"><p>Chair: Alisa Morss Clyne. Business officer: Bill Churma.</p></div></umd-element-card>
+          <umd-element-card data-visual-transparent="true" data-visual-image-aligned="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/chemical-biomolecular-engineering">Chemical and Biomolecular Engineering</a></p><div slot="text"><p>Chair: Peter Kofinas. Business officer: Rachel Katz.</p></div></umd-element-card>
+          <umd-element-card data-visual-transparent="true" data-visual-image-aligned="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/civil-environmental-engineering">Civil and Environmental Engineering</a></p><div slot="text"><p>Chair: Nii Attoh-Okine. Business officer: Aphi Daigler.</p></div></umd-element-card>
+          <umd-element-card data-visual-transparent="true" data-visual-image-aligned="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/electrical-computer-engineering">Electrical and Computer Engineering</a></p><div slot="text"><p>Chair: Sennur Ulukus. Business officer: Kristin Little.</p></div></umd-element-card>
+          <umd-element-card data-visual-transparent="true" data-visual-image-aligned="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/fire-protection-engineering">Fire Protection Engineering</a></p><div slot="text"><p>Chair: Arnaud Trouvé. Business officer: Rachel Katz.</p></div></umd-element-card>
+          <umd-element-card data-visual-transparent="true" data-visual-image-aligned="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/materials-science-engineering">Materials Science and Engineering</a></p><div slot="text"><p>Chair: Ichiro Takeuchi. Business officer: Rachel Katz.</p></div></umd-element-card>
+          <umd-element-card data-visual-transparent="true" data-visual-image-aligned="true"><p slot="eyebrow">Department</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/mechanical-engineering">Mechanical Engineering</a></p><div slot="text"><p>Interim chair: F. Patrick McCluskey. Business officer: Jason Strahan.</p></div></umd-element-card>
+          </div>
+        </umd-element-carousel-thumbnail>
       </div>
     </section>
 
     <!-- INSTITUTES — Section type: Cards with a heading. CHANGES.md
-         "Headed sections": the 22px caps label, not a bare 40px heading. -->
+         "Headed sections": the 22px caps label, not a bare 40px heading.
+         Light overlay cards: no images, and a change from the transparent
+         cards in the carousel above. -->
     <section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
       <h2 class="umd-sans-larger-bold text-black mb-md" style="text-transform: uppercase;">Research institutes</h2>
       <div class="umd-layout-grid-gap-three">
-        <umd-element-card class="umd-layout-grid-child-fill-height" data-visual-image-aligned="true" data-visual-bordered="true"><p slot="eyebrow">IREAP</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/ireap">Institute for Research in Electronics and Applied Physics</a></p><div slot="text"><p>Director: Yanne Chembo.</p></div></umd-element-card>
-        <umd-element-card class="umd-layout-grid-child-fill-height" data-visual-image-aligned="true" data-visual-bordered="true"><p slot="eyebrow">ISR</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/isr">Institute for Systems Research</a></p><div slot="text"><p>Director: Alireza Khaligh.</p></div></umd-element-card>
-        <umd-element-card class="umd-layout-grid-child-fill-height" data-visual-image-aligned="true" data-visual-bordered="true"><p slot="eyebrow">UMIACS</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/umiacs">University of Maryland Institute for Advanced Computer Studies</a></p><div slot="text"><p>Business office, intranet and high performance computing.</p></div></umd-element-card>
+        <umd-element-card-overlay><p slot="eyebrow">IREAP</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/ireap">Institute for Research in Electronics and Applied Physics</a></p><div slot="text"><p>Director: Yanne Chembo.</p></div></umd-element-card-overlay>
+        <umd-element-card-overlay><p slot="eyebrow">ISR</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/isr">Institute for Systems Research</a></p><div slot="text"><p>Director: Alireza Khaligh.</p></div></umd-element-card-overlay>
+        <umd-element-card-overlay><p slot="eyebrow">UMIACS</p><p slot="headline"><a href="https://clarknet.cool.umd.edu/umiacs">University of Maryland Institute for Advanced Computer Studies</a></p><div slot="text"><p>Business office, intranet and high performance computing.</p></div></umd-element-card-overlay>
       </div>
     </section>
 
-    <!-- CONTACTS — Section type: Rich text. CHANGES.md "Rich text": the
-         heading sits above the rich-text block as a 22px caps label, so the
-         site-rt-h wrapper goes. -->
+    <!-- CONTACTS — Section type: Banner promo, dark. Live sets this as a
+         rich-text block whose heading and sentence ask the same question; a
+         banner promo gives the pointer to Contacts a button. -->
     <section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
-      <h2 class="umd-sans-larger-bold text-black mb-md" style="text-transform: uppercase;">Need a unit head or business officer?</h2>
-      <div class="umd-text-rich-advanced">
-        <p>Looking for a unit head or business officer? See <a href="https://clarknet.cool.umd.edu/contacts">Contacts</a>.</p>
-      </div>
+      <umd-element-banner-promo data-theme="dark">
+        <h2 slot="headline">Need a unit head or business officer?</h2>
+        <p slot="text">Looking for a unit head or business officer? See Contacts.</p>
+        <div slot="actions">
+          <umd-element-call-to-action data-display="primary" data-theme="dark">
+            <a href="https://clarknet.cool.umd.edu/contacts">Contacts</a>
+          </umd-element-call-to-action>
+        </div>
+      </umd-element-banner-promo>
     </section>
   </main>
 

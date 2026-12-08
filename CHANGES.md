@@ -48,10 +48,12 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Pathway | No width lock around it | Defect | home, asme |
 | News | Four articles in four columns, not three | House practice | home |
 | Headed sections | One 22px all-caps heading style for labelled grids and About | House practice | home, departments, senate |
-| Rich text | 22px caps heading outside the rich-text block (rule above only where the source has one); drop `site-rt-h`/`site-md` CSS | House practice | home, departments |
+| Rich text | 22px caps heading outside the rich-text block (rule above only where the source has one); drop `site-rt-h`/`site-md` CSS | House practice | home |
+| Rich text | A heading and one pointer sentence as a dark banner promo with a button | House practice | departments |
 | Rich text | List items hold their text directly, not in a `<div>` | House practice | every page |
 | Cards | "Quick answers" as light overlay cards, not a second grid of standard cards | House practice | home |
-| Cards | A directory of units in a grid, not a card carousel | House practice | departments |
+| Cards | A section intro and the thumbnail carousel, not the dark card carousel, right under a dark hero | House practice | departments |
+| Cards | Research institutes as light overlay cards | House practice | departments |
 | Cards | A standard card's action is a secondary CTA, not outline | House practice | research |
 | Cards | A second card grid on the page as light overlay cards, for variety | House practice | research |
 | People | No portraits: tabular rows, not block person cards (which draw a stock silhouette) | Defect | senate |
@@ -553,6 +555,39 @@ Live: `<li><div><a href="…">Log in to Workday</a></div></li>`
 
 Reference: `<li><a href="…">Log in to Workday</a></li>`
 
+### A heading and a pointer: a dark banner promo
+**Label:** House practice · **Rule:** §18
+
+Departments & Institutes closes on a rich-text block: a `site-rt-h` heading
+("Need a unit head or business officer?") and one sentence that links to
+Contacts. That is a call to action, and a banner promo gives it a button.
+
+Live:
+```html
+<section class="umd-layout-space-horizontal-normal umd-layout-space-vertical-landing">
+  <div class="umd-text-rich-advanced">
+    <div class="site-rt-h"><h2 class="umd-sans-largest">Need a unit head or business officer?</h2></div>
+    <p>Looking for a unit head or business officer? See <a href="/contacts">Contacts</a>.</p>
+  </div>
+</section>
+```
+
+Reference:
+```html
+<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
+  <umd-element-banner-promo data-theme="dark">
+    <h2 slot="headline">Need a unit head or business officer?</h2>
+    <p slot="text">Looking for a unit head or business officer? See Contacts.</p>
+    <div slot="actions">
+      <umd-element-call-to-action data-display="primary" data-theme="dark"><a href="/contacts">Contacts</a></umd-element-call-to-action>
+    </div>
+  </umd-element-banner-promo>
+</section>
+```
+
+The banner sits inside the 1600px lock, not full-bleed, so it keeps its bottom
+margin above the footer.
+
 ---
 
 ## Cards
@@ -572,16 +607,17 @@ set has no images, which is what the overlay card's colour variant is for: no
 </umd-element-card-overlay>
 ```
 
-### A unit directory in a grid, not a carousel
-**Label:** House practice · **Rule:** §27
+### Under a dark hero: the thumbnail carousel, with a section intro
+**Label:** House practice · **Rule:** §27, `/evaluate-design` dark-theme weight
 
-Departments & Institutes puts all eight departments in `umd-element-carousel-cards`.
-A carousel shows three at a time, so five of the eight are hidden on a page that
-people come to in order to find their unit. A four-column grid shows all eight in
-two rows, under a section intro that carries the carousel's headline and text.
-The cards are the same bordered cards as the research institutes below them,
-since both are unit directories. Live's dark cards were for the carousel's dark
-surface and go with it.
+Departments & Institutes puts its eight departments in
+`umd-element-carousel-cards`, whose dark textured surface starts just below the
+dark hero, with only the breadcrumb between. The two read as one heavy black
+block at the top of the page. The thumbnail carousel is light. Its headline and
+text move to a section intro above it, and the cards become transparent
+standard cards, the slide the thumbnail carousel takes. The departments have no
+images, so there is no `data-thumbnail` and no thumbnail strip; the arrows page
+through them, four at a time at desktop width.
 
 Live:
 ```html
@@ -599,20 +635,42 @@ Live:
 
 Reference:
 ```html
-<section class="umd-layout-space-horizontal-larger umd-layout-space-vertical-landing">
-  <umd-element-section-intro include-separator="">
-    <h2 slot="headline">Engineering departments</h2>
-    <p slot="text">…</p>
-  </umd-element-section-intro>
-  <div class="umd-layout-grid-gap-four">
-    <umd-element-card class="umd-layout-grid-child-fill-height" data-visual-image-aligned="true" data-visual-bordered="true">…</umd-element-card>
-    …
+<section class="umd-layout-space-vertical-landing">
+  <div class="umd-layout-space-horizontal-larger umd-layout-space-vertical-headline-large">
+    <umd-element-section-intro include-separator="">
+      <h2 slot="headline">Engineering departments</h2>
+      <p slot="text">…</p>
+    </umd-element-section-intro>
+  </div>
+  <div class="umd-layout-space-horizontal-larger">
+    <umd-element-carousel-thumbnail>
+      <div slot="blocks">
+        <umd-element-card data-visual-transparent="true" data-visual-image-aligned="true">…</umd-element-card>
+        …
+      </div>
+    </umd-element-carousel-thumbnail>
   </div>
 </section>
 ```
 
-A card carousel suits a set people browse, such as news or stories, and not a set
-they look things up in.
+`check-markup.py` warns that `data-visual-transparent` isn't in the card
+registry. RULES.md §27 requires it for thumbnail-carousel slides; the registry is
+the one to correct.
+
+### Research institutes as light overlay cards
+**Label:** House practice · **Rule:** `/evaluate-design` card variety
+
+The three institutes below the carousel were bordered standard cards. As light
+colour overlay cards (no image, no `data-theme`) they read as a second, distinct
+set.
+
+```html
+<umd-element-card-overlay>
+  <p slot="eyebrow">ISR</p>
+  <p slot="headline"><a href="/isr">Institute for Systems Research</a></p>
+  <div slot="text"><p>Director: Alireza Khaligh.</p></div>
+</umd-element-card-overlay>
+```
 
 ### A standard card's action is a secondary CTA
 **Label:** House practice · **Rule:** §16 for overlay cards; not yet written for standard cards
@@ -1060,11 +1118,13 @@ Site Builder's Ask Claude can make the same suggestion.
   over "Departments & Institutes" says the same thing twice. Section pages keep
   the section name as the eyebrow, so it stays; a different eyebrow, or none,
   is the site owner's call.
-- **Departments & Institutes: the closing heading and sentence say the same
-  thing.** "Need a unit head or business officer?" is followed by "Looking for a
-  unit head or business officer? See Contacts." The sentence could drop its
-  question, or the block could become a banner promo with a "Find a contact"
-  button.
+- **Departments & Institutes: the closing heading and text say the same
+  thing.** The banner promo's headline asks "Need a unit head or business
+  officer?" and its text asks it again. The text could say where to look
+  instead, for example "Contacts lists every unit's head and business officer."
+- **Departments & Institutes: department images.** With a photo per
+  department, the thumbnail carousel would show its thumbnail strip and the
+  cards their images.
 - **Engineering Senate: an unfinished agenda link.** The spring 2026 meeting
   reads "Agenda [TO DO: add link]" on the live site. Kept verbatim; it needs the
   link or the word removed.
