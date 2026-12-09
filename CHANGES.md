@@ -14,6 +14,9 @@ keep everything the section doesn't mention as it is. Then check the result:
 python3 page-builder/tools/check-markup.py --crawl 40 https://clarknet.cool.umd.edu/
 ```
 
+It reports, among others, accordions and tabular person rows wrapped in a gap
+grid (`self-spacing-in-grid`).
+
 and compare a live page with its reference page in `pages/`. Content, such as
 copy, images and links, is not part of this file. Where the reference page
 differs in content, it is because the live content changed, or the link points
@@ -609,7 +612,7 @@ set has no images, which is what the overlay card's colour variant is for: no
 ```
 
 ### Under a dark hero: the thumbnail carousel, with a section intro
-**Label:** House practice · **Rule:** §27, `/evaluate-design` dark-theme weight
+**Label:** House practice · **Rule:** §27
 
 Departments & Institutes puts its eight departments in
 `umd-element-carousel-cards`, whose dark textured surface starts just below the
@@ -657,9 +660,6 @@ Reference:
 </section>
 ```
 
-`check-markup.py` warns that `data-visual-transparent` isn't in the card
-registry. RULES.md §27 requires it for thumbnail-carousel slides; the registry is
-the one to correct.
 
 ### Research institutes as light overlay cards
 **Label:** House practice · **Rule:** `/evaluate-design` card variety
@@ -677,7 +677,7 @@ set.
 ```
 
 ### A standard card's action is a secondary CTA
-**Label:** House practice · **Rule:** §16 for overlay cards; not yet written for standard cards
+**Label:** House practice · **Rule:** §38
 
 Live gives standard cards an outline CTA ("View open requests", "Getting
 started", "Rates", "Request services"). UMD Web Services uses the secondary CTA
@@ -712,7 +712,7 @@ repeated block.
 ## People
 
 ### Leadership: block cards in the bordered person grid
-**Label:** House practice · **Rule:** LAYOUT-PATTERNS "Border Grid"
+**Label:** House practice · **Rule:** §43, LAYOUT-PATTERNS "Border Grid"
 
 The Senate's three leaders are block `umd-element-person` cards in a gap grid,
 under a bare 40px heading. A person grid is the bordered cell grid, and every
@@ -749,7 +749,7 @@ With no `image` slot, the block card draws a grey stock silhouette in place of
 a portrait (see Content suggestions).
 
 ### Tabular rows: no grid wrapper
-**Label:** Defect · **Rule:** registry `person`
+**Label:** Defect · **Rule:** §43
 
 The design system spaces tabular person rows itself: each row after the first
 gets a 24px top margin, a 1px divider and 24px top padding. Live wraps the rows
