@@ -48,6 +48,7 @@ Rule numbers refer to `page-builder/RULES.md`.
 | Hero + stats | Stats on a dark band that runs on from the dark hero | House practice | home |
 | Stats | Block stats: no accent line, label in a `<div>`, no dark theme, fill row height; drop `data-four-across` | Defect / House practice | home |
 | Section intro + cards | One section, not two | House practice | home, asme, research, departments |
+| Section intro + cards | No red separator on an intro over content | House practice | research, departments |
 | Pathway | No width lock around it | Defect | home, asme |
 | News | Four articles in four columns, not three | House practice | home |
 | Headed sections | One 22px all-caps heading style for labelled grids and About | House practice | home, departments |
@@ -390,6 +391,19 @@ Reference:
 
 When a section-intro section is followed by an accordion or other content
 section, the same applies: the intro belongs to the section it introduces.
+
+### No red separator on an intro over content
+**Label:** House practice · **Rule:** `/evaluate-design` "Separator off by default"
+
+ClarkNet is an informational site, and the decorative red line
+(`include-separator`) is a flourish it doesn't need on an intro that sits over
+cards or a carousel. Research computing and shared facilities and Engineering
+departments go without it. It stays on an intro that stands alone, such as the
+closing dark section intro on Research Administration.
+
+Live: `<umd-element-section-intro include-separator="">`
+
+Reference: `<umd-element-section-intro>`
 
 ---
 
