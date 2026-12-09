@@ -398,8 +398,9 @@ section, the same applies: the intro belongs to the section it introduces.
 ClarkNet is an informational site, and the decorative red line
 (`include-separator`) is a flourish it doesn't need on an intro that sits over
 cards or a carousel. Research computing and shared facilities and Engineering
-departments go without it. It stays on an intro that stands alone, such as the
-closing dark section intro on Research Administration.
+departments go without it. Where live already has one, it stays on an intro
+that stands alone, such as the closing dark section intro on Research
+Administration, and on the home pages. It isn't added anywhere.
 
 Live: `<umd-element-section-intro include-separator="">`
 
